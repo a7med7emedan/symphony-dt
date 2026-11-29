@@ -17,6 +17,8 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `powerscale_sensitivity`, `powerscale_moments`, `powerscale_log_weights`, `cjs_distance`, `pd_v2_log_prior`,
   `pd_v2_global_columns`, `pd_v2_powerscale_sensitivity` and `PowerScaleSensitivity`: prior and likelihood
   sensitivity by power scaling, with the pd_v2 log prior computed in Python from its declared priors (TESTED).
+- `identifiability_report`, `pd_v2_prior_draws`, `posterior_contraction`, `posterior_z_score` and
+  `plot_identifiability`: prior to posterior contraction and z-scores per global parameter (TESTED).
 
 ### Documentation
 
