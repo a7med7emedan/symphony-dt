@@ -28,6 +28,7 @@ __all__ = [
     "plot_effects",
     "plot_energy",
     "plot_forecast",
+    "plot_identifiability",
     "plot_pit",
     "plot_ppc_intervals",
     "plot_profile",
@@ -240,6 +241,45 @@ def plot_decision_curve(result: Any, *, endpoint: str | None = None, ax: Any = N
     ax.set_ylabel("Net benefit")
     ax.set_title(endpoint)
     ax.legend(frameon=False)
+    return ax
+
+
+@validation("TESTED")
+def plot_identifiability(result: Any, *, ax: Any = None) -> Any:
+    """Plot contraction per parameter, or contraction against the posterior z-score.
+
+    `result` is an IdentifiabilityReport. With z-scores, each parameter is a point and the flagged
+    regions are shaded: contraction below the weak limit, and |z| above the z limit. Without them,
+    contraction is drawn as one bar per parameter. Flagged parameters are drawn in vermillion.
+
+    Validation: TESTED.
+    """
+    ax = _axes(ax)
+    table = result.table
+    flagged = (table["flag"] != "").to_numpy()
+    colours = np.where(flagged, PALETTE["vermillion"], PALETTE["blue"])
+    contraction = table["contraction"].to_numpy(float)
+    z = table["z"].to_numpy(float)
+    if np.isfinite(z).any():
+        zmax = max(float(np.nanmax(np.abs(z))), result.z_limit) * 1.15
+        ax.axvspan(min(0.0, float(np.nanmin(contraction))), result.weak, color=PALETTE["vermillion"], alpha=0.08)
+        for sign in (1, -1):
+            ax.axhspan(sign * result.z_limit, sign * zmax, color=PALETTE["vermillion"], alpha=0.08)
+        ax.scatter(contraction, z, c=colours, s=18)
+        for name, x, y, hit in zip(table["parameter"], contraction, z, flagged, strict=True):
+            if hit:
+                ax.annotate(str(name), (x, y), fontsize=7, xytext=(3, 3), textcoords="offset points")
+        ax.set_xlim(min(0.0, float(np.nanmin(contraction))) - 0.02, 1.02)
+        ax.set_ylim(-zmax, zmax)
+        ax.set_ylabel("Posterior z-score")
+    else:
+        y = np.arange(len(table))
+        ax.barh(y, contraction, color=colours)
+        ax.axvline(result.weak, color=PALETTE["black"], linewidth=0.8, linestyle=":")
+        ax.set_yticks(y, list(table["parameter"]), fontsize=7)
+        ax.invert_yaxis()
+        ax.set_xlim(min(0.0, float(np.nanmin(contraction))) - 0.02, 1.02)
+    ax.set_xlabel("Contraction")
     return ax
 
 

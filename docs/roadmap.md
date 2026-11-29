@@ -128,3 +128,9 @@ rank model arms from PSIS-LOO or leave-future-out scores. The results match Arvi
 checks on the weights. `pd_v2_log_prior` computes the declared pd_v2 priors of the global parameters in Python, and
 `pd_v2_powerscale_sensitivity` joins it to the fit's likelihood. The results match ArviZ on its reference example. See
 [Evaluate](guide/evaluate.md).
+
+### Identifiability report (DONE, not yet released)
+
+`identifiability_report` reports prior to posterior contraction for every global parameter. On simulated data it
+adds posterior z-scores and plots one against the other, flagging weakly identified parameters. See
+[Calibration checks](guide/calibration.md).

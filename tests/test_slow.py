@@ -13,6 +13,7 @@ import pandas as pd
 import pytest
 from typer.testing import CliRunner
 
+from symphony_dt.calibration import identifiability_report, pd_v2_prior_draws
 from symphony_dt.cli import app
 from symphony_dt.data import Standardisation, simulate_cohort
 from symphony_dt.diagnostics import GateOverride, GateOverrideWarning
@@ -262,3 +263,14 @@ def test_full_study_run(tmp_path):
         assert (root / path).exists(), path
     again = run_study(cfg)
     assert set(again.summary().values()) == {"skipped (complete)"}
+
+
+def test_identifiability_report_covers_every_global_parameter_of_a_fit(fitted):
+    cohort, _, result, _ = fitted
+    prior = pd_v2_prior_draws(4000, seed=1)
+    truth = {k: v for k, v in cohort.truth().items() if k in prior}
+    report = identifiability_report(result, prior, truth)
+    assert len(report.table) == len(prior) == 37
+    assert np.isfinite(report.table["contraction"]).all()
+    assert np.isfinite(report.table["z"]).all()
+    assert (report.table["contraction"] <= 1).all()
