@@ -163,6 +163,40 @@ Each input is a `LOOResult`, an `LFOScores` or a plain array of pointwise log de
 leave-future-out scores of two arms are stacked on their shared targets only. Weights describe which mixture of
 forecasts best matched the observations. They do not show that one model is the true one.
 
+## Prior sensitivity by power scaling (TESTED)
+
+A posterior can lean on its prior more than intended, or the prior can pull against the data. Power scaling checks
+both without a refit. It raises the prior, or the likelihood, to a power alpha near one and measures how far each
+posterior variable moves. The method is set out by Kallioinen, Paananen, Bürkner and Vehtari (2024). It is the one in
+the priorsense R package and in ArviZ, and the tests reproduce ArviZ on its eight schools example.
+
+```python
+import pandas as pd
+from symphony_dt.evaluate import pd_v2_powerscale_sensitivity
+
+draws = pd.concat([pd.read_csv(f, comment="#") for f in result.csv_files], ignore_index=True)
+sens = pd_v2_powerscale_sensitivity(draws, split.fit)
+print(sens.to_markdown())
+noise = pd_v2_powerscale_sensitivity(draws, split.fit, prior_blocks=["sigma_xi"])
+```
+
+The perturbed posteriors come from Pareto smoothed importance sampling, with log ratios (alpha - 1) times the log
+prior or log likelihood. `cjs_distance` measures each shift as the cumulative Jensen-Shannon distance between the
+original and the reweighted draws. The sensitivity is that distance per unit of log2 alpha, averaged over alpha 0.99
+and 1.01. Values at or above 0.05 count as sensitive. Prior and likelihood sensitivity together suggest prior-data
+conflict. Prior sensitivity alone suggests a strong prior or a weak likelihood. `pareto_k` checks each set of weights,
+and `reliable` is false when any k is too high to trust.
+
+pd_v2 is frozen, so its program cannot gain a log prior variable. `pd_v2_log_prior` computes the declared priors of
+the global parameters in Python, from the draws and the prior settings in the data block. A slow test checks it
+against Stan's own log density. `prior_blocks` power scales a subset, such as the process noise `sigma_xi`, whose
+prior the model card notes. The participant terms `s0`, `b_raw` and `eps` belong to the hierarchy and are never
+scaled, as the paper advises.
+
+For any other model, pass draws, a log prior and a log likelihood to `powerscale_sensitivity`.
+`powerscale_moments` shows how the mean and sd of each variable move over a wider range of alpha. A flag is a
+prompt to look again at a prior or at the data. It does not by itself show that either is wrong.
+
 The building blocks are public: `crps_ensemble`, `interval_coverage`, `fit_lmm_em`, `event_probability`,
 `auc_with_ties`, `net_benefit`, `predictive_log_density`, `bootstrap_mean`, `psis` and
-`fit_generalized_pareto`.
+`fit_generalized_pareto`, `powerscale_log_weights` and `cjs_distance`.

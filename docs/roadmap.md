@@ -121,3 +121,10 @@ endpoint carry a participant-cluster standard error. See [Evaluate](guide/evalua
 per participant, with a Pareto k for each unit. `stacking_weights`, `pseudo_bma_weights` and `loo_compare` weigh and
 rank model arms from PSIS-LOO or leave-future-out scores. The results match ArviZ on its reference example. See
 [Evaluate](guide/evaluate.md).
+
+### Prior sensitivity by power scaling (DONE, not yet released)
+
+`powerscale_sensitivity` diagnoses prior and likelihood sensitivity of each variable by power scaling, with Pareto k
+checks on the weights. `pd_v2_log_prior` computes the declared pd_v2 priors of the global parameters in Python, and
+`pd_v2_powerscale_sensitivity` joins it to the fit's likelihood. The results match ArviZ on its reference example. See
+[Evaluate](guide/evaluate.md).

@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 183 TESTED, 14 EXPERIMENTAL.
+Counts: 43 VALIDATED, 191 TESTED, 14 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -126,6 +126,14 @@ Counts: 43 VALIDATED, 183 TESTED, 14 EXPERIMENTAL.
 | `evaluate.metrics.lmm_condition` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `evaluate.metrics.mae_median` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `evaluate.metrics.percentile_interval` | <span class="validation-VALIDATED">VALIDATED</span> |
+| `evaluate.powerscale.PowerScaleSensitivity` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.powerscale.cjs_distance` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.powerscale.pd_v2_global_columns` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.powerscale.pd_v2_log_prior` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.powerscale.pd_v2_powerscale_sensitivity` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.powerscale.powerscale_log_weights` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.powerscale.powerscale_moments` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.powerscale.powerscale_sensitivity` | <span class="validation-TESTED">TESTED</span> |
 | `evaluate.scoring.FoldScores` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `evaluate.scoring.PooledScores` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `evaluate.scoring.obs_table` | <span class="validation-VALIDATED">VALIDATED</span> |

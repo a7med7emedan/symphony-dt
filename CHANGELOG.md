@@ -14,6 +14,9 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `psis`, `fit_generalized_pareto`, `pareto_k_threshold`, `relative_efficiency`, `psis_loo`, `fit_log_likelihood`,
   `stacking_weights`, `pseudo_bma_weights` and `loo_compare`: Pareto smoothed importance sampling with k diagnostics,
   PSIS-LOO per observation or per participant, and stacking of model arms (TESTED).
+- `powerscale_sensitivity`, `powerscale_moments`, `powerscale_log_weights`, `cjs_distance`, `pd_v2_log_prior`,
+  `pd_v2_global_columns`, `pd_v2_powerscale_sensitivity` and `PowerScaleSensitivity`: prior and likelihood
+  sensitivity by power scaling, with the pd_v2 log prior computed in Python from its declared priors (TESTED).
 
 ### Documentation
 
