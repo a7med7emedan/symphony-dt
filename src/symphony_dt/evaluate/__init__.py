@@ -41,6 +41,17 @@ from symphony_dt.evaluate.metrics import (
     mae_median,
     percentile_interval,
 )
+from symphony_dt.evaluate.powerscale import (
+    PD_V2_PRIOR_BLOCKS,
+    PowerScaleSensitivity,
+    cjs_distance,
+    pd_v2_global_columns,
+    pd_v2_log_prior,
+    pd_v2_powerscale_sensitivity,
+    powerscale_log_weights,
+    powerscale_moments,
+    powerscale_sensitivity,
+)
 from symphony_dt.evaluate.scoring import FoldScores, PooledScores, obs_table, pool_folds, score_fold
 from symphony_dt.evaluate.spec import (
     DeviationRecord,
@@ -54,6 +65,7 @@ from symphony_dt.evaluate.subgroups import SubgroupCalibration, age_band, subgro
 
 __all__ = [
     "EVENT_THRESHOLDS",
+    "PD_V2_PRIOR_BLOCKS",
     "AnchorDraws",
     "DecisionCurve",
     "DeviationRecord",
@@ -64,6 +76,7 @@ __all__ = [
     "LOOResult",
     "PSISResult",
     "PooledScores",
+    "PowerScaleSensitivity",
     "ScoringSpec",
     "SubgroupCalibration",
     "age_band",
@@ -74,6 +87,7 @@ __all__ = [
     "brier",
     "brier_skill",
     "central_interval",
+    "cjs_distance",
     "cluster_bootstrap_weights",
     "crps_ensemble",
     "decision_curve",
@@ -93,8 +107,14 @@ __all__ = [
     "obs_table",
     "observation_draws",
     "pareto_k_threshold",
+    "pd_v2_global_columns",
+    "pd_v2_log_prior",
+    "pd_v2_powerscale_sensitivity",
     "percentile_interval",
     "pool_folds",
+    "powerscale_log_weights",
+    "powerscale_moments",
+    "powerscale_sensitivity",
     "predictive_log_density",
     "pseudo_bma_weights",
     "psis",

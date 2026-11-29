@@ -22,11 +22,14 @@ from symphony_dt.evaluate import (
     fit_log_likelihood,
     freeze_spec,
     leave_future_out,
+    pd_v2_log_prior,
+    pd_v2_powerscale_sensitivity,
     psis_loo,
     score_fold,
 )
 from symphony_dt.fit import chain_is_complete, fit, load_fit
 from symphony_dt.forecast import forecast_exact, forecast_fast, read_gq_csv, split_at_anchor
+from symphony_dt.models import compile_model
 
 pytestmark = pytest.mark.slow
 
@@ -157,6 +160,49 @@ def test_psis_loo_scores_a_fit_by_visit_and_by_participant(fitted):
     by_participant = psis_loo(log_lik, groups=obs["i"])
     assert np.isfinite(by_visit.elpd_loo) and np.isfinite(by_participant.elpd_loo)
     assert len(by_participant.pointwise) == obs["i"].nunique()
+
+
+_PARAMETERS = (
+    "mu_r", "Gamma", "Amat", "c_MM", "c_CM", "c_CC", "c_CN", "c_NM", "c_NN", "sigma_r", "sigma_xi",
+    "a", "b", "sigma_obs", "kappa", "lambda_ledd", "s0", "b_raw", "eps",
+)  # fmt: skip
+
+
+def _constrained(row: pd.Series, name: str, shape: tuple[int, ...]) -> object:
+    if not shape:
+        return float(row[name])
+    out = np.zeros(shape)
+    for idx in np.ndindex(*shape):
+        out[idx] = row[name + "." + ".".join(str(j + 1) for j in idx)]
+    return out.tolist()
+
+
+def test_python_log_prior_and_likelihood_match_stan_log_prob(fitted):
+    """Differences of Stan's log density without Jacobian equal the Python prior, latent and likelihood terms."""
+    _, split, result, _ = fitted
+    draws = pd.concat([pd.read_csv(f, comment="#") for f in result.csv_files], ignore_index=True).iloc[[0, 150, 399]]
+    d = split.fit.data
+    n, p, n_steps = int(d["N"]), int(d["P"]), int(d["n_steps"])
+    shapes = {"mu_r": (3,), "Gamma": (3, 3), "Amat": (3, p), "s0": (3, n), "b_raw": (3, n), "eps": (3, n_steps)}
+    shapes.update(dict.fromkeys(("sigma_r", "sigma_xi", "a", "b", "sigma_obs", "kappa"), (3,)))
+    model = compile_model()
+    stan_lp = []
+    for _, row in draws.iterrows():
+        params = {v: _constrained(row, v, shapes.get(v, ())) for v in _PARAMETERS}
+        stan_lp.append(float(model.log_prob(params, data=dict(d), jacobian=False)["lp__"].iloc[0]))
+    latent_cols = [c for c in draws.columns if c.split(".")[0] in ("s0", "b_raw", "eps")]
+    latent = -0.5 * (draws[latent_cols].to_numpy(float) ** 2).sum(axis=1)
+    log_lik, _ = fit_log_likelihood(draws, split.fit)
+    ours = pd_v2_log_prior(draws, split.fit) + latent + log_lik.sum(axis=1)
+    np.testing.assert_allclose(np.diff(stan_lp), np.diff(ours), rtol=1e-6, atol=1e-4)
+
+
+def test_powerscale_sensitivity_of_a_fit(fitted):
+    _, split, result, _ = fitted
+    draws = pd.concat([pd.read_csv(f, comment="#") for f in result.csv_files], ignore_index=True)
+    sens = pd_v2_powerscale_sensitivity(draws, split.fit)
+    assert sens.n_draws == 400 and len(sens.pareto_k) == 4
+    assert np.isfinite(sens.table[["prior", "likelihood"]].to_numpy()).all()
 
 
 def test_cli_fit_gates_and_ppc(tmp_path):
