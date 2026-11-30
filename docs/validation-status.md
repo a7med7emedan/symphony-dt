@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 199 TESTED, 14 EXPERIMENTAL.
+Counts: 43 VALIDATED, 206 TESTED, 14 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -67,6 +67,12 @@ Counts: 43 VALIDATED, 199 TESTED, 14 EXPERIMENTAL.
 | `data.instruments.default_registry` | <span class="validation-TESTED">TESTED</span> |
 | `data.profile.DataProfile` | <span class="validation-TESTED">TESTED</span> |
 | `data.profile.profile` | <span class="validation-TESTED">TESTED</span> |
+| `data.shift.CovariateShiftReport` | <span class="validation-TESTED">TESTED</span> |
+| `data.shift.DomainClassifierResult` | <span class="validation-TESTED">TESTED</span> |
+| `data.shift.covariate_shift` | <span class="validation-TESTED">TESTED</span> |
+| `data.shift.domain_classifier_auc` | <span class="validation-TESTED">TESTED</span> |
+| `data.shift.participant_features` | <span class="validation-TESTED">TESTED</span> |
+| `data.shift.standardised_differences` | <span class="validation-TESTED">TESTED</span> |
 | `data.simulate.SimulatedCohort` | <span class="validation-TESTED">TESTED</span> |
 | `data.simulate.VisitPattern` | <span class="validation-TESTED">TESTED</span> |
 | `data.simulate.coupling_matrix` | <span class="validation-VALIDATED">VALIDATED</span> |
@@ -225,6 +231,7 @@ Counts: 43 VALIDATED, 199 TESTED, 14 EXPERIMENTAL.
 | `plots.participant_report` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_attrition` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_cohort_trajectories` | <span class="validation-TESTED">TESTED</span> |
+| `plots.plot_covariate_shift` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_coverage_by_window` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_coverage_calibration` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_crps_differences` | <span class="validation-TESTED">TESTED</span> |

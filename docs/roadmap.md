@@ -140,3 +140,10 @@ adds posterior z-scores and plots one against the other, flagging weakly identif
 `fit_to_inference_data` writes a fit with posterior, sample statistics, observed data, replicated data and log
 likelihood groups. `forecast_to_inference_data` writes a forecast as replicated data over its targets. Both work
 with ArviZ 0.x and 1.x. See [Input and output](guide/io.md).
+
+### Covariate-shift diagnostics (DONE, not yet released)
+
+`covariate_shift` compares an external cohort with the development cohort in aggregates only. It reports standardised
+mean differences of covariates, baseline scores and follow-up features. It also gives the envelope codes of each
+cohort and the external share inside the central development range. A cross-fitted domain classifier gives an AUC with a bootstrap
+interval. See [Data](guide/data.md).

@@ -21,6 +21,9 @@ All notable changes are recorded here. The project follows semantic versioning.
   `plot_identifiability`: prior to posterior contraction and z-scores per global parameter (TESTED).
 - `fit_to_inference_data` and `forecast_to_inference_data`: fits and forecasts as ArviZ InferenceData, with
   posterior, sample statistics, observed data, posterior predictive and log likelihood groups (TESTED).
+- `covariate_shift`, `participant_features`, `standardised_differences`, `domain_classifier_auc`,
+  `CovariateShiftReport`, `DomainClassifierResult` and `plot_covariate_shift`: covariate-shift diagnostics between a
+  development and an external cohort, in aggregates only (TESTED).
 
 ### Documentation
 
