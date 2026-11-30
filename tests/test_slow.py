@@ -30,6 +30,7 @@ from symphony_dt.evaluate import (
 )
 from symphony_dt.fit import chain_is_complete, fit, load_fit
 from symphony_dt.forecast import forecast_exact, forecast_fast, read_gq_csv, split_at_anchor
+from symphony_dt.io import fit_to_inference_data
 from symphony_dt.models import compile_model
 
 pytestmark = pytest.mark.slow
@@ -274,3 +275,13 @@ def test_identifiability_report_covers_every_global_parameter_of_a_fit(fitted):
     assert np.isfinite(report.table["contraction"]).all()
     assert np.isfinite(report.table["z"]).all()
     assert (report.table["contraction"] <= 1).all()
+
+
+def test_fit_exports_every_arviz_group(fitted):
+    _, split, result, _ = fitted
+    idata = fit_to_inference_data(result, split.fit)
+    groups = set(idata.children) if hasattr(idata, "children") else set(idata.groups())
+    assert groups >= {"posterior", "sample_stats", "observed_data", "posterior_predictive", "log_likelihood"}
+    ll = idata["log_likelihood"]["y"]
+    assert ll.shape == (4, 100, int(split.fit.data["n_obs"]))
+    assert np.isfinite(ll.values).all()

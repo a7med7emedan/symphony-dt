@@ -15,7 +15,8 @@ rest run. They use the same seed and chain id, so a resumed fit equals an uninte
 `inits="prior"` starts each chain at the prior location with a small per-chain jitter. `inits="random"` uses
 CmdStan's default, which the study's held-out fits used.
 
-`result.to_inference_data()` returns an ArviZ object holding the global parameters.
+`result.to_inference_data()` returns an ArviZ object holding the global parameters. For every ArviZ group, with replicated
+data and the log likelihood, see `fit_to_inference_data` in [Input and output](io.md).
 
 ## Gates
 

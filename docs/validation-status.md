@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 197 TESTED, 14 EXPERIMENTAL.
+Counts: 43 VALIDATED, 199 TESTED, 14 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -182,6 +182,8 @@ Counts: 43 VALIDATED, 197 TESTED, 14 EXPERIMENTAL.
 | `io.adapters.from_ppmi_export` | <span class="validation-TESTED">TESTED</span> |
 | `io.adapters.from_sdtm` | <span class="validation-TESTED">TESTED</span> |
 | `io.adapters.from_wide` | <span class="validation-TESTED">TESTED</span> |
+| `io.inference_data.fit_to_inference_data` | <span class="validation-TESTED">TESTED</span> |
+| `io.inference_data.forecast_to_inference_data` | <span class="validation-TESTED">TESTED</span> |
 | `io.mapping.CohortMap` | <span class="validation-TESTED">TESTED</span> |
 | `io.mapping.DatasetMapping` | <span class="validation-TESTED">TESTED</span> |
 | `io.mapping.MarkerSource` | <span class="validation-TESTED">TESTED</span> |
