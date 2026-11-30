@@ -21,6 +21,7 @@ __all__ = [
     "participant_report",
     "plot_attrition",
     "plot_cohort_trajectories",
+    "plot_covariate_shift",
     "plot_coverage_by_window",
     "plot_coverage_calibration",
     "plot_crps_differences",
@@ -443,6 +444,27 @@ def plot_profile(profile: Any) -> Any:
     axes[1, 1].legend(frameon=False)
     fig.tight_layout()
     return fig
+
+
+@validation("TESTED")
+def plot_covariate_shift(report: Any, *, ax: Any = None) -> Any:
+    """Dot plot of the standardised mean difference of each feature, with the threshold marked.
+
+    Validation: TESTED.
+    """
+    ax = _axes(ax)
+    table = report.differences[~report.differences["suppressed"]].iloc[::-1]
+    y = np.arange(len(table))
+    colours = [PALETTE["vermillion"] if f else PALETTE["blue"] for f in table["flag"]]
+    ax.scatter(table["smd"], y, color=colours, zorder=3)
+    for edge in (-report.threshold, report.threshold):
+        ax.axvline(edge, color="grey", linestyle="--", linewidth=0.8)
+    ax.axvline(0, color="black", linewidth=0.8)
+    ax.set_yticks(y, table["feature"])
+    ax.set_xlabel("standardised mean difference, external less development")
+    c = report.classifier
+    ax.set_title(f"domain classifier AUC {c.auc:.2f} [{c.auc_lo:.2f}, {c.auc_hi:.2f}]", fontsize=10)
+    return ax
 
 
 @validation("TESTED")
