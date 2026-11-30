@@ -8,6 +8,7 @@ from symphony_dt.io.adapters import (
     from_sdtm,
     from_wide,
 )
+from symphony_dt.io.inference_data import fit_to_inference_data, forecast_to_inference_data
 from symphony_dt.io.mapping import DatasetMapping, apply_mapping, list_mappings, load_mapping
 from symphony_dt.io.meds import MEDS_COLUMNS, from_meds, to_meds
 from symphony_dt.io.posterior import read_posterior, write_posterior
@@ -26,6 +27,8 @@ __all__ = [
     "SUPPORTED_FORMATS",
     "DatasetMapping",
     "apply_mapping",
+    "fit_to_inference_data",
+    "forecast_to_inference_data",
     "from_fhir",
     "from_mapping",
     "from_meds",

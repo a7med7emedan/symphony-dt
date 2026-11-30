@@ -134,3 +134,9 @@ checks on the weights. `pd_v2_log_prior` computes the declared pd_v2 priors of t
 `identifiability_report` reports prior to posterior contraction for every global parameter. On simulated data it
 adds posterior z-scores and plots one against the other, flagging weakly identified parameters. See
 [Calibration checks](guide/calibration.md).
+
+### ArviZ InferenceData export (DONE, not yet released)
+
+`fit_to_inference_data` writes a fit with posterior, sample statistics, observed data, replicated data and log
+likelihood groups. `forecast_to_inference_data` writes a forecast as replicated data over its targets. Both work
+with ArviZ 0.x and 1.x. See [Input and output](guide/io.md).

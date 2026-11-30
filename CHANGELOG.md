@@ -19,6 +19,8 @@ All notable changes are recorded here. The project follows semantic versioning.
   sensitivity by power scaling, with the pd_v2 log prior computed in Python from its declared priors (TESTED).
 - `identifiability_report`, `pd_v2_prior_draws`, `posterior_contraction`, `posterior_z_score` and
   `plot_identifiability`: prior to posterior contraction and z-scores per global parameter (TESTED).
+- `fit_to_inference_data` and `forecast_to_inference_data`: fits and forecasts as ArviZ InferenceData, with
+  posterior, sample statistics, observed data, posterior predictive and log likelihood groups (TESTED).
 
 ### Documentation
 
