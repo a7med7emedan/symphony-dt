@@ -189,3 +189,10 @@ participant-cluster bootstrap intervals. Recalibrated draws stay inside the scal
 health. It reports the cohort mean and the share meeting the event rule per endpoint, assessment time and delta.
 `tipping_point` finds the smallest delta at which a summary reaches a chosen reference. See
 [Evaluate](guide/evaluate.md).
+
+### Prognostic scores for trial adjustment (DONE, not yet released)
+
+`prognostic_scores` gives each participant a prediction of an endpoint at a fixed horizon from baseline data only.
+`simulate_prognostic_trial` adds a known effect in a simulated randomised trial from pd_v2. It compares the
+unadjusted estimate with ANCOVA on the score, as in prognostic covariate adjustment. The table reports observed and
+expected variance ratios. See [Evaluate](guide/evaluate.md).

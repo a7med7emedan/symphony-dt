@@ -34,6 +34,7 @@ __all__ = [
     "plot_pit",
     "plot_ppc_intervals",
     "plot_profile",
+    "plot_prognostic_trial",
     "plot_rank",
     "plot_rank_histogram",
     "plot_recalibration",
@@ -359,6 +360,39 @@ def plot_delta_adjustment(
     ax.set_ylabel("Mean score" if summary == "mean" else "Share meeting the event rule")
     ax.set_title(endpoint)
     ax.legend(frameon=False)
+    return ax
+
+
+@validation("TESTED")
+def plot_prognostic_trial(result: Any, *, ax: Any = None) -> Any:
+    """Plot each estimator's effect estimate with its interval, against the simulated effect.
+
+    `result` is a PrognosticTrial. Each row is labelled with its variance ratio against the unadjusted
+    estimate. The dashed line marks the effect added in the simulation.
+
+    Validation: TESTED.
+    """
+    ax = _axes(ax)
+    table = result.table.reset_index(drop=True)
+    y = np.arange(len(table))[::-1]
+    colours = [PALETTE["black"], PALETTE["blue"], PALETTE["orange"], PALETTE["green"], PALETTE["purple"]]
+    for j, row in enumerate(table.itertuples(index=False)):
+        colour = colours[min(j, len(colours) - 1)]
+        ax.errorbar(
+            row.estimate,
+            y[j],
+            xerr=[[row.estimate - row.ci_lo], [row.ci_hi - row.estimate]],
+            fmt="o",
+            color=colour,
+            capsize=3,
+        )
+    labels = [f"{r.estimator}\nvariance ratio {r.variance_ratio:.2f}" for r in table.itertuples(index=False)]
+    ax.set_yticks(y)
+    ax.set_yticklabels(labels)
+    ax.set_ylim(-0.7, len(table) - 0.3)
+    ax.axvline(result.effect, color="#777777", linestyle="--", label="simulated effect")
+    ax.set_xlabel(f"Effect estimate ({int(round(100 * result.level))}% interval)")
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.15))
     return ax
 
 

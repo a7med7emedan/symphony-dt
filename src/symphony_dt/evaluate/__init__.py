@@ -59,6 +59,12 @@ from symphony_dt.evaluate.powerscale import (
     powerscale_moments,
     powerscale_sensitivity,
 )
+from symphony_dt.evaluate.prognostic import (
+    PrognosticTrial,
+    prognostic_scores,
+    prognostic_trial,
+    simulate_prognostic_trial,
+)
 from symphony_dt.evaluate.recalibrate import (
     RecalibrationMap,
     RecalibrationResult,
@@ -94,6 +100,7 @@ __all__ = [
     "PSISResult",
     "PooledScores",
     "PowerScaleSensitivity",
+    "PrognosticTrial",
     "RecalibrationMap",
     "RecalibrationResult",
     "ScoringSpec",
@@ -136,6 +143,8 @@ __all__ = [
     "powerscale_moments",
     "powerscale_sensitivity",
     "predictive_log_density",
+    "prognostic_scores",
+    "prognostic_trial",
     "pseudo_bma_weights",
     "psis",
     "psis_loo",
@@ -143,6 +152,7 @@ __all__ = [
     "relative_efficiency",
     "require_frozen",
     "score_fold",
+    "simulate_prognostic_trial",
     "split_participants",
     "stacking_weights",
     "subgroup_calibration",
