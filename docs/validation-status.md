@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 206 TESTED, 14 EXPERIMENTAL.
+Counts: 43 VALIDATED, 209 TESTED, 14 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -177,6 +177,9 @@ Counts: 43 VALIDATED, 206 TESTED, 14 EXPERIMENTAL.
 | `governance.manifest.RunManifest` | <span class="validation-TESTED">TESTED</span> |
 | `governance.manifest.environment` | <span class="validation-TESTED">TESTED</span> |
 | `governance.manifest.fingerprint` | <span class="validation-TESTED">TESTED</span> |
+| `governance.probast.ProbastAppraisal` | <span class="validation-TESTED">TESTED</span> |
+| `governance.probast.probast_appraisal` | <span class="validation-TESTED">TESTED</span> |
+| `governance.probast.probast_items` | <span class="validation-TESTED">TESTED</span> |
 | `governance.provenance.ProvenanceDocument` | <span class="validation-TESTED">TESTED</span> |
 | `governance.reproduce.ReproduceReport` | <span class="validation-TESTED">TESTED</span> |
 | `governance.reproduce.reproduce` | <span class="validation-TESTED">TESTED</span> |
