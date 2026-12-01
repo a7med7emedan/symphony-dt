@@ -233,6 +233,43 @@ For any other model, pass draws, a log prior and a log likelihood to `powerscale
 `powerscale_moments` shows how the mean and sd of each variable move over a wider range of alpha. A flag is a
 prompt to look again at a prior or at the data. It does not by itself show that either is wrong.
 
+## Sensitivity to data missing not at random (TESTED)
+
+A participant who drops out leaves outcomes that were never measured. A forecast of those outcomes assumes they
+follow the same model as the observed ones, given the history. This is the missing at random assumption. It fails
+when the reason for leaving is the unseen worsening itself. `delta_adjustment` asks how far the cohort summaries move
+if the missing outcomes were worse than the model predicts. The method is delta adjustment, as set out by Carpenter,
+Roger and Kenward (2013) and in the tutorial of Cro and colleagues (2020). The National Research Council (2010)
+advises such an analysis.
+
+```python
+import numpy as np
+from symphony_dt.evaluate import delta_adjustment
+
+# observed: columns i, k, horizon, y and last, one row per outcome seen at an assessment time.
+# forecast: draws for the outcomes missing after dropout; its targets hold i, k, horizon and last.
+mnar = delta_adjustment(observed, forecast.draws, forecast.targets, deltas=np.arange(0, 11))
+print(mnar.to_markdown(endpoint="updrs3"))
+mnar.tipping_point(30.0, endpoint="updrs3", time=2.0)
+mnar.plot(endpoint="updrs3", reference=30.0)
+```
+
+Each delta shifts every imputed draw towards worse health, in points of the endpoint's scale. Worse is higher for
+UPDRS-III and SCOPA-AUT and lower for MoCA. The shifted draws are clipped to the scale bounds. Each draw then joins the
+observed outcomes to give a cohort mean per endpoint and assessment time. With a column `last`, the share meeting the
+event rule of the scoring code is also reported. Delta 0 is the missing at random summary and is always in the grid.
+Pass a mapping, such as `{"updrs3": [0, 2, 4], "moca": [0, 1, 2]}`, to give each endpoint its own grid.
+
+Away from the bounds, the mean moves by delta times the share of outcomes imputed. The table reports that share, so
+a large shift can be traced to heavy dropout. `tipping_point` returns the smallest delta at which a summary reaches a
+reference value, interpolated between grid points. It returns None when the grid holds no such delta. Use the lower
+or upper interval limit, such as `summary="mean_lo"`, to ask when an interval would first reach the reference.
+
+The intervals are central over imputation draws. They describe this cohort's outcomes, not a wider population, and
+carry no sampling uncertainty. A cell with fewer than `min_cell` participants, 10 by default, is suppressed. The
+analysis does not estimate the true missingness mechanism. It reports associational summaries under named departures
+from missing at random, with no causal or treatment claim. Whether a delta is plausible is a clinical judgement.
+
 The building blocks are public: `crps_ensemble`, `interval_coverage`, `fit_lmm_em`, `event_probability`,
 `auc_with_ties`, `net_benefit`, `predictive_log_density`, `bootstrap_mean`, `psis` and
 `fit_generalized_pareto`, `powerscale_log_weights` and `cjs_distance`.

@@ -41,6 +41,13 @@ from symphony_dt.evaluate.metrics import (
     mae_median,
     percentile_interval,
 )
+from symphony_dt.evaluate.mnar import (
+    DEFAULT_DELTAS,
+    DELTA_SUMMARIES,
+    WORSE_DIRECTION,
+    DeltaAdjustment,
+    delta_adjustment,
+)
 from symphony_dt.evaluate.powerscale import (
     PD_V2_PRIOR_BLOCKS,
     PowerScaleSensitivity,
@@ -70,10 +77,14 @@ from symphony_dt.evaluate.spec import (
 from symphony_dt.evaluate.subgroups import SubgroupCalibration, age_band, subgroup_calibration
 
 __all__ = [
+    "DEFAULT_DELTAS",
+    "DELTA_SUMMARIES",
     "EVENT_THRESHOLDS",
     "PD_V2_PRIOR_BLOCKS",
+    "WORSE_DIRECTION",
     "AnchorDraws",
     "DecisionCurve",
+    "DeltaAdjustment",
     "DeviationRecord",
     "FoldScores",
     "FrozenSpec",
@@ -99,6 +110,7 @@ __all__ = [
     "cluster_bootstrap_weights",
     "crps_ensemble",
     "decision_curve",
+    "delta_adjustment",
     "event_indicator",
     "event_probability",
     "fit_generalized_pareto",

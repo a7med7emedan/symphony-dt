@@ -41,6 +41,9 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `recalibrate_quantiles`, `split_participants`, `RecalibrationMap`, `RecalibrationResult` and
   `plot_recalibration`: quantile recalibration of forecasts on an external cohort, fitted on a calibration subset of
   participants and scored on a separate evaluation subset, with coverage and CRPS before and after (TESTED).
+- `delta_adjustment`, `DeltaAdjustment`, `WORSE_DIRECTION`, `DEFAULT_DELTAS`, `DELTA_SUMMARIES` and
+  `plot_delta_adjustment`: sensitivity of cohort summaries to data missing not at random, by delta adjustment of
+  imputed outcomes, with tipping points (TESTED).
 
 ### Documentation
 

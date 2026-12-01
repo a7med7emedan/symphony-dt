@@ -182,4 +182,10 @@ targets as the twin. `score_predictions` scores its forecast draws with the same
 `recalibrate_quantiles` learns a quantile recalibration map per endpoint from the PIT values of a calibration subset
 of participants. It scores interval coverage and CRPS before and after on a separate evaluation subset, with
 participant-cluster bootstrap intervals. Recalibrated draws stay inside the scale bounds. See
+
+### Sensitivity to data missing not at random (DONE, not yet released)
+
+`delta_adjustment` shifts the imputed outcomes of participants who dropped out by a grid of deltas towards worse
+health. It reports the cohort mean and the share meeting the event rule per endpoint, assessment time and delta.
+`tipping_point` finds the smallest delta at which a summary reaches a chosen reference. See
 [Evaluate](guide/evaluate.md).
