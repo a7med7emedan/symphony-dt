@@ -285,3 +285,15 @@ def test_fit_exports_every_arviz_group(fitted):
     ll = idata["log_likelihood"]["y"]
     assert ll.shape == (4, 100, int(split.fit.data["n_obs"]))
     assert np.isfinite(ll.values).all()
+
+
+def test_benchmark_runs_the_twin_on_an_estimated_population(tmp_path):
+    from symphony_dt.bench import run_benchmark
+
+    options = {"chains": 2, "iter_warmup": 150, "iter_sampling": 100, "n_draws": 100, "output_dir": tmp_path}
+    table = run_benchmark(
+        ["sparse"], n=30, n_test=8, population="estimated", fit_options=options, n_particles=100, n_samples=100
+    )
+    assert set(table["population_kind"]) == {"estimated"} and set(table["population"]) == {"estimated:sparse"}
+    assert {"twin", "locf", "lmm"} <= set(table["method"]) and np.isfinite(table["estimate"]).all()
+    assert len(list((tmp_path / "sparse" / "chains").glob("*.csv"))) == 2
