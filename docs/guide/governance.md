@@ -53,3 +53,53 @@ The prompts paraphrase the signalling questions and are not the tool itself. For
 numbering and elaboration, see Wolff et al. (2019, Ann Intern Med 170:51-58). See also Moons et al. (2025, BMJ
 388:e082505). Answers are not prefilled from a run, since each one is a judgement about study design and
 conduct. An appraisal describes how a study was done and reported. It makes no causal, treatment or deployment claim.
+
+## Credibility plan (TESTED)
+
+ASME V&V 40-2018 sets out a risk-informed way to plan the credibility of a computational model. The FDA guidance of
+November 2023 on computational modelling in device submissions uses the same framework. `credibility_plan` writes a
+plan in that style. You state the question of interest and the context of use, the role the model plays in answering
+it. You also rate model influence and decision consequence as low, medium or high.
+
+```python
+from symphony_dt.governance import credibility_plan, model_risk
+plan = credibility_plan(
+    "Will a participant's UPDRS-III worsen by 5 points or more within two years?",
+    "A research forecast read beside clinical assessment in an observational study.",
+    model_influence="medium",
+    decision_consequence="medium",
+    manifests=["fit/fit_manifest.json", "study/04_split/manifest.json", "study/08_evaluate/manifest.json"],
+    supplied={"sbc": "sbc/sbc_report.json from symphony-dt sbc"},
+)
+print(plan.model_risk)        # medium, from model_risk("medium", "medium")
+print(plan.to_markdown())     # goals and evidence per factor
+plan.table                    # one row per evidence item, with status and source
+```
+
+Model risk comes from a small matrix, printed in every plan and held in `MODEL_RISK_MATRIX`. The matrix is an
+illustrative mapping. The standard leaves the matrix to the user, so replace it when your setting calls for it.
+
+The plan has seven credibility factors. Verification covers code and calculation. Validation covers model form,
+model inputs, the comparator and the assessment of agreement. Applicability covers how far the validation evidence
+bears on the context of use. Each factor has a goal that adds requirements as model risk rises. Each goal lists the
+evidence that would meet it, keyed so you can supply your own through `supplied`.
+
+Evidence is filled from run manifests only where a manifest records it. Each filled item cites its manifest by kind,
+digest and time. The fields read are these:
+
+- `model` and `model_sha256`, checked against the registered model digest, for code verification.
+- `package_version`, for code verification.
+- `gates`: the convergence verdicts, divergences and any threshold override, for calculation verification.
+- `data_sha256`, the Stan data digest, for model inputs.
+- `outputs` with held-out target and participant counts, as a study split stage writes them, for the comparator.
+- `specification`, the frozen scoring specification and any deviation, for the assessment of agreement.
+- `dataset_fingerprint`, for applicability.
+
+No run manifest records a simulation-based calibration verdict, held-out scores or cohort names. These stay "to be
+supplied", with the evidence each needs.
+
+The plan states goals and lists evidence. It never marks a goal as met, and a found item is not a verdict on the
+factor. The plan is a template for your own credibility assessment. symphony-dt makes no claim that any context of
+use is supported, and makes no deployment claim. Factor names and goals paraphrase the standard in this package's
+words; read the standard for the authoritative text. The FDA guidance addresses physics-based, mechanistic and other
+first-principles models, so judge whether it applies to your model.

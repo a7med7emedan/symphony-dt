@@ -30,6 +30,9 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `ParticipantTwin.plan_visits`, `plan_visits`, `VisitPlan` and `plot_visit_plan`: candidate visits ranked by the
   expected reduction in forecast variance over several endpoints per unit of a supplied visit and assessment cost
   (EXPERIMENTAL).
+- `credibility_plan`, `model_risk`, `CredibilityPlan`, `CredibilityFactor`, `CredibilityEvidence`,
+  `MODEL_RISK_MATRIX`, `RISK_LEVELS`, `CREDIBILITY_CITATIONS` and `CREDIBILITY_DISCLAIMER`: a model credibility plan
+  in the style of ASME V&V 40, with goals scaled to model risk and evidence filled from run manifests (TESTED).
 
 ### Documentation
 

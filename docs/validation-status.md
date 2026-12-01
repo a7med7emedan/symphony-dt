@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 209 TESTED, 17 EXPERIMENTAL.
+Counts: 43 VALIDATED, 214 TESTED, 17 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -174,6 +174,11 @@ Counts: 43 VALIDATED, 209 TESTED, 17 EXPERIMENTAL.
 | `forecast.thin_draws` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `governance.cards.data_card_markdown` | <span class="validation-TESTED">TESTED</span> |
 | `governance.cards.model_card_markdown` | <span class="validation-TESTED">TESTED</span> |
+| `governance.credibility.CredibilityEvidence` | <span class="validation-TESTED">TESTED</span> |
+| `governance.credibility.CredibilityFactor` | <span class="validation-TESTED">TESTED</span> |
+| `governance.credibility.CredibilityPlan` | <span class="validation-TESTED">TESTED</span> |
+| `governance.credibility.credibility_plan` | <span class="validation-TESTED">TESTED</span> |
+| `governance.credibility.model_risk` | <span class="validation-TESTED">TESTED</span> |
 | `governance.manifest.RunManifest` | <span class="validation-TESTED">TESTED</span> |
 | `governance.manifest.environment` | <span class="validation-TESTED">TESTED</span> |
 | `governance.manifest.fingerprint` | <span class="validation-TESTED">TESTED</span> |
