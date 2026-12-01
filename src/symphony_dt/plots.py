@@ -26,6 +26,7 @@ __all__ = [
     "plot_coverage_calibration",
     "plot_crps_differences",
     "plot_decision_curve",
+    "plot_delta_adjustment",
     "plot_effects",
     "plot_energy",
     "plot_forecast",
@@ -313,6 +314,49 @@ def plot_recalibration(result: Any, *, endpoint: str | None = None, kind: str = 
         ax.axhline(1.0, color=PALETTE["black"], linewidth=0.8, linestyle=":")
         ax.set_xlabel("PIT value")
         ax.set_ylabel("Density")
+    ax.set_title(endpoint)
+    ax.legend(frameon=False)
+    return ax
+
+
+@validation("TESTED")
+def plot_delta_adjustment(
+    result: Any,
+    *,
+    endpoint: str | None = None,
+    summary: str = "mean",
+    reference: float | None = None,
+    ax: Any = None,
+) -> Any:
+    """Plot a cohort summary against delta, one line per assessment time, with interval bands.
+
+    `result` is a DeltaAdjustment. `summary` is "mean" or "event_share"; the band is the central
+    interval over draws. `reference`, when given, is drawn as a dashed line, so a tipping point shows
+    where a curve crosses it. Suppressed cells draw nothing. `endpoint` defaults to the first one.
+
+    Validation: TESTED.
+    """
+    if summary not in ("mean", "event_share"):
+        raise ValueError("summary must be 'mean' or 'event_share'")
+    ax = _axes(ax)
+    table = result.table[~result.table["suppressed"].astype(bool)]
+    if endpoint is None:
+        endpoint = str(table["endpoint"].iloc[0]) if len(table) else C.ENDPOINTS[0]
+    table = table[table["endpoint"] == endpoint]
+    lo, hi = ("mean_lo", "mean_hi") if summary == "mean" else ("event_lo", "event_hi")
+    colours = list(PALETTE.values())
+    for j, (t, rows) in enumerate(table.groupby(result.time, sort=True)):
+        rows = rows.sort_values("delta")
+        if not np.isfinite(rows[summary].to_numpy(float)).any():
+            continue
+        x = rows["delta"].to_numpy(float)
+        colour = colours[j % len(colours)]
+        ax.plot(x, rows[summary].to_numpy(float), color=colour, marker="o", ms=3, label=f"{result.time} {t:g}")
+        ax.fill_between(x, rows[lo].to_numpy(float), rows[hi].to_numpy(float), color=colour, alpha=0.15, linewidth=0)
+    if reference is not None:
+        ax.axhline(reference, color="#777777", linestyle="--", linewidth=1, label="reference")
+    ax.set_xlabel("Delta (points towards worse health)")
+    ax.set_ylabel("Mean score" if summary == "mean" else "Share meeting the event rule")
     ax.set_title(endpoint)
     ax.legend(frameon=False)
     return ax
