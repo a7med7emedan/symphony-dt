@@ -52,6 +52,12 @@ from symphony_dt.evaluate.powerscale import (
     powerscale_moments,
     powerscale_sensitivity,
 )
+from symphony_dt.evaluate.recalibrate import (
+    RecalibrationMap,
+    RecalibrationResult,
+    recalibrate_quantiles,
+    split_participants,
+)
 from symphony_dt.evaluate.scoring import FoldScores, PooledScores, obs_table, pool_folds, score_fold
 from symphony_dt.evaluate.spec import (
     DeviationRecord,
@@ -77,6 +83,8 @@ __all__ = [
     "PSISResult",
     "PooledScores",
     "PowerScaleSensitivity",
+    "RecalibrationMap",
+    "RecalibrationResult",
     "ScoringSpec",
     "SubgroupCalibration",
     "age_band",
@@ -119,9 +127,11 @@ __all__ = [
     "pseudo_bma_weights",
     "psis",
     "psis_loo",
+    "recalibrate_quantiles",
     "relative_efficiency",
     "require_frozen",
     "score_fold",
+    "split_participants",
     "stacking_weights",
     "subgroup_calibration",
 ]

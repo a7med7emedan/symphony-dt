@@ -76,6 +76,42 @@ of 2 points or more. An endpoint with fewer than `min_cell` participants, events
 benefit describes forecasts against observed events. It does not show that acting on a flag changes any outcome.
 `net_benefit` scores a single threshold for your own probabilities.
 
+## Quantile recalibration for an external cohort (TESTED)
+
+A forecast can be too narrow or too wide on a cohort it was not developed on. `recalibrate_quantiles` learns a
+correction on part of that cohort and scores it on the rest. The method is the quantile recalibration of Kuleshov,
+Fenner and Ermon (2018).
+
+```python
+from symphony_dt.evaluate import recalibrate_quantiles
+res = recalibrate_quantiles(forecast.draws, forecast.targets, calibration_fraction=0.5, seed=20261021)
+print(res.to_markdown())
+res.plot(endpoint="updrs3")              # coverage against the nominal level
+res.plot(endpoint="updrs3", kind="pit")  # PIT histograms
+new_draws = res.apply(later.draws, later.targets)
+```
+
+The targets need the participant `i`, the endpoint index `k` and the observed value `y`. Participants, never
+targets, are split at random into a calibration subset and an evaluation subset. `calibration_ids` names the
+calibration subset instead. On the calibration subset each observation gets its PIT value under its forecast. Ties
+at a scale floor or ceiling are randomised, so point masses are handled. The empirical quantile function of these
+PIT values is the map. A recalibrated forecast reads the original forecast at the mapped levels.
+
+A plain ensemble cannot place a quantile beyond its most extreme draw. A forecast that is too narrow could then be
+widened only so far. By default each interior draw is therefore dressed with a Gaussian kernel, as in Bröcker and
+Smith (2008). Kernel mass beyond a scale bound is moved onto that bound, and draws on a bound keep their mass.
+`smoothing="none"` uses the plain ensemble. Either way the recalibrated draws stay inside the scale bounds.
+
+One map is fitted per endpoint. `pool_endpoints=True` fits one map for all endpoints, and `horizon_edges` fits one
+per horizon window. The table gives interval coverage at 50%, 80% and 95% and the mean CRPS on the evaluation subset.
+Each comes before and after, with the difference after minus before. All carry participant-cluster bootstrap
+intervals. An endpoint with fewer than `min_cell` participants in either subset is suppressed and gets no map.
+
+Recalibration corrects the calibration of the forecast distribution on one cohort. It does not validate the model on
+that cohort. Its scores are only fair on participants kept apart from the calibration subset, as `evaluation_ids`
+records. A map fitted on one cohort says nothing about another. `calibration_ids` and `evaluation_ids` identify
+participants, so keep them where the data are governed.
+
 ## Leave-future-out predictive density (TESTED)
 
 Coverage and CRPS judge the forecast draws one target at a time. The log predictive density scores the whole

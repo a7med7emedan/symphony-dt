@@ -176,3 +176,10 @@ record it, each item citing its manifest, and the rest is left to be supplied. S
 draws, and a column records which population was used. `benchmark_targets` gives any method the same history and
 targets as the twin. `score_predictions` scores its forecast draws with the same specification and baselines. See
 [Benchmark](benchmark.md).
+
+### Quantile recalibration for an external cohort (DONE, not yet released)
+
+`recalibrate_quantiles` learns a quantile recalibration map per endpoint from the PIT values of a calibration subset
+of participants. It scores interval coverage and CRPS before and after on a separate evaluation subset, with
+participant-cluster bootstrap intervals. Recalibrated draws stay inside the scale bounds. See
+[Evaluate](guide/evaluate.md).

@@ -35,6 +35,7 @@ __all__ = [
     "plot_profile",
     "plot_rank",
     "plot_rank_histogram",
+    "plot_recalibration",
     "plot_reliability",
     "plot_subgroup_calibration",
     "plot_trace",
@@ -268,6 +269,52 @@ def plot_visit_plan(plan: Any, *, ax: Any = None) -> Any:
     ax.axhline(0.0, color="#777777", lw=0.8, ls=":")
     ax.set_xlabel("Visit time (years after the latest visit)")
     ax.set_ylabel("Variance reduction per unit cost")
+    return ax
+
+
+@validation("TESTED")
+def plot_recalibration(result: Any, *, endpoint: str | None = None, kind: str = "coverage", ax: Any = None) -> Any:
+    """Plot an endpoint's scores before and after recalibration, on the evaluation subset.
+
+    `result` is a RecalibrationResult. With `kind="coverage"`, interval coverage is drawn against the
+    nominal level, with bootstrap intervals and the diagonal of perfect calibration. With `kind="pit"`,
+    the PIT densities are drawn, where a flat line at one means calibration. A suppressed endpoint
+    draws nothing. `endpoint` selects one endpoint; by default the first one.
+
+    Validation: TESTED.
+    """
+    if kind not in ("coverage", "pit"):
+        raise ValueError("kind must be 'coverage' or 'pit'")
+    ax = _axes(ax)
+    table = result.table[~result.table["suppressed"].astype(bool)]
+    if endpoint is None:
+        endpoint = str(table["endpoint"].iloc[0]) if len(table) else C.ENDPOINTS[0]
+    stages = (("before", PALETTE["orange"], -0.006), ("after", PALETTE["blue"], 0.006))
+    if kind == "coverage":
+        rows = table[(table["endpoint"] == endpoint) & (table["metric"] != "crps")].sort_values("nominal")
+        ax.plot([0, 1], [0, 1], color=PALETTE["black"], linewidth=0.8, linestyle=":")
+        nominal = rows["nominal"].to_numpy(float)
+        for stage, colour, shift in stages:
+            if rows.empty:
+                break
+            est = rows[stage].to_numpy(float)
+            lo, hi = rows[f"{stage}_lo"].to_numpy(float), rows[f"{stage}_hi"].to_numpy(float)
+            ax.errorbar(nominal + shift, est, yerr=[est - lo, hi - est], fmt="o-", color=colour, label=stage, capsize=2)
+        ax.set_xlim(0, 1)
+        ax.set_ylim(0, 1)
+        ax.set_xlabel("Nominal central interval level")
+        ax.set_ylabel("Interval coverage")
+    else:
+        hist = result.pit_histogram[result.pit_histogram["endpoint"] == endpoint]
+        if len(hist):
+            edges = np.append(hist["bin_lo"].to_numpy(float), float(hist["bin_hi"].iloc[-1]))
+            for stage, colour, _ in stages:
+                ax.stairs(hist[stage].to_numpy(float), edges, color=colour, label=stage, linewidth=1.5)
+        ax.axhline(1.0, color=PALETTE["black"], linewidth=0.8, linestyle=":")
+        ax.set_xlabel("PIT value")
+        ax.set_ylabel("Density")
+    ax.set_title(endpoint)
+    ax.legend(frameon=False)
     return ax
 
 
