@@ -50,7 +50,7 @@ All notable changes are recorded here. The project follows semantic versioning.
 - The `pd_bb` model, registered beside pd_v2 with its own digest and card: pd_v2 latent dynamics, a beta-binomial
   likelihood on integer sum scores and a transient MoCA practice term (EXPERIMENTAL). With it come
   `simulate_discrete_cohort`, `simulate_discrete_replicate`, `draw_discrete_prior`, `discrete_stan_data`,
-  `practice_weights`, `DiscreteCohort` and `pd_bb_prior_design` (EXPERIMENTAL), and `beta_binomial_moments`
+  `DiscreteCohort` and `pd_bb_prior_design` (EXPERIMENTAL), and `practice_weights` and `beta_binomial_moments`
   (TESTED). pd_v2 is unchanged.
 
 ### Documentation
