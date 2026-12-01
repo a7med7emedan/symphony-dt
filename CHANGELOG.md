@@ -38,6 +38,9 @@ All notable changes are recorded here. The project follows semantic versioning.
   draws on the twin's targets and baselines, and can run the twin on a fitted population. `benchmark_targets` and
   `score_predictions` are TESTED; the scenario and twin helpers and `run_benchmark` stay EXPERIMENTAL. Scenario
   seeds now follow each scenario's place in `SCENARIOS`, so a run on a subset of scenarios can draw a different cohort.
+- `recalibrate_quantiles`, `split_participants`, `RecalibrationMap`, `RecalibrationResult` and
+  `plot_recalibration`: quantile recalibration of forecasts on an external cohort, fitted on a calibration subset of
+  participants and scored on a separate evaluation subset, with coverage and CRPS before and after (TESTED).
 
 ### Documentation
 

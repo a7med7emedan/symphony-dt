@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 216 TESTED, 20 EXPERIMENTAL.
+Counts: 43 VALIDATED, 221 TESTED, 20 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -150,6 +150,10 @@ Counts: 43 VALIDATED, 216 TESTED, 20 EXPERIMENTAL.
 | `evaluate.powerscale.powerscale_log_weights` | <span class="validation-TESTED">TESTED</span> |
 | `evaluate.powerscale.powerscale_moments` | <span class="validation-TESTED">TESTED</span> |
 | `evaluate.powerscale.powerscale_sensitivity` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.recalibrate.RecalibrationMap` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.recalibrate.RecalibrationResult` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.recalibrate.recalibrate_quantiles` | <span class="validation-TESTED">TESTED</span> |
+| `evaluate.recalibrate.split_participants` | <span class="validation-TESTED">TESTED</span> |
 | `evaluate.scoring.FoldScores` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `evaluate.scoring.PooledScores` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `evaluate.scoring.obs_table` | <span class="validation-VALIDATED">VALIDATED</span> |
@@ -258,6 +262,7 @@ Counts: 43 VALIDATED, 216 TESTED, 20 EXPERIMENTAL.
 | `plots.plot_profile` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_rank` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_rank_histogram` | <span class="validation-TESTED">TESTED</span> |
+| `plots.plot_recalibration` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_reliability` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_subgroup_calibration` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_trace` | <span class="validation-TESTED">TESTED</span> |
