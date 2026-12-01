@@ -6,13 +6,18 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 214 TESTED, 17 EXPERIMENTAL.
+Counts: 43 VALIDATED, 216 TESTED, 20 EXPERIMENTAL.
 
 | object | label |
 |---|---|
 | `_about.about` | <span class="validation-TESTED">TESTED</span> |
+| `bench.BenchmarkScenario` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `bench.benchmark_scenario` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `bench.benchmark_targets` | <span class="validation-TESTED">TESTED</span> |
 | `bench.run_benchmark` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `bench.scenario_cohort` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `bench.score_predictions` | <span class="validation-TESTED">TESTED</span> |
+| `bench.twin_predictions` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `calibration.identifiability.IdentifiabilityReport` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.identifiability.identifiability_report` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.identifiability.pd_v2_prior_draws` | <span class="validation-TESTED">TESTED</span> |

@@ -169,3 +169,10 @@ use, model influence and decision consequence. Model risk comes from a small ill
 credibility factor under verification, validation and applicability. Evidence is filled from run manifests where they
 record it, each item citing its manifest, and the rest is left to be supplied. See
 [Governance and reports](guide/governance.md).
+
+### Estimated population and external methods in the benchmark (DONE, not yet released)
+
+`run_benchmark(population="estimated")` fits pd_v2 on each scenario's fit data and runs the twin on the fitted
+draws, and a column records which population was used. `benchmark_targets` gives any method the same history and
+targets as the twin. `score_predictions` scores its forecast draws with the same specification and baselines. See
+[Benchmark](benchmark.md).

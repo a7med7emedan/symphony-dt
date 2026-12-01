@@ -33,6 +33,11 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `credibility_plan`, `model_risk`, `CredibilityPlan`, `CredibilityFactor`, `CredibilityEvidence`,
   `MODEL_RISK_MATRIX`, `RISK_LEVELS`, `CREDIBILITY_CITATIONS` and `CREDIBILITY_DISCLAIMER`: a model credibility plan
   in the style of ASME V&V 40, with goals scaled to model risk and evidence filled from run manifests (TESTED).
+- `benchmark_scenario`, `BenchmarkScenario`, `benchmark_targets`, `score_predictions`, `twin_predictions`,
+  `PREDICTION_COLUMNS` and `run_benchmark(population="estimated")`: the benchmark scores external methods' forecast
+  draws on the twin's targets and baselines, and can run the twin on a fitted population. `benchmark_targets` and
+  `score_predictions` are TESTED; the scenario and twin helpers and `run_benchmark` stay EXPERIMENTAL. Scenario
+  seeds now follow each scenario's place in `SCENARIOS`, so a run on a subset of scenarios can draw a different cohort.
 
 ### Documentation
 
