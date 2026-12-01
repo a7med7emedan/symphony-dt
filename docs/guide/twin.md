@@ -12,6 +12,7 @@ twin.observe({"time_days": 1460, "scores": {"updrs3": 31, "moca": 25}})
 twin.forecast([1, 2])                       # draws, quantiles and the uncertainty split
 twin.milestone_curve("moca", 26, years=5)   # probability of crossing a threshold by each time
 twin.next_visit([0.25, 0.5, 1, 1.5])        # which visit time teaches the twin most
+twin.plan_visits([0.25, 0.5, 1, 1.5])       # the same over all endpoints, per unit cost
 twin.save("twin")                           # arrays, history and audit log
 ```
 
@@ -47,6 +48,43 @@ which population parameters suit this person.
 - **Next-visit suggestions** ranked by the preposterior expected reduction in forecast variance at a target horizon
   (Lindley, 1956). Choosing when to measure is not a treatment decision.
 - **An audit log** of every update: stages, acceptance, effective sample sizes and marginal likelihood.
+
+## Cost-aware visit planning (EXPERIMENTAL)
+
+`next_visit` scores one endpoint and treats every visit as equally costly. `plan_visits` weighs all three endpoints
+and ranks each candidate visit by its expected variance reduction per unit of a cost you supply.
+
+```python
+plan = twin.plan_visits(
+    [0.25, 0.5, 1, 1.5],
+    target_years=2,
+    weights={"updrs3": 2, "moca": 1, "scopa_aut": 1},   # normalised to sum to one
+    visit_cost=lambda t: 1.0 + 0.2 * t,                  # a number, a function or a mapping
+    assessment_cost={"updrs3": 0.5, "moca": 0.3, "scopa_aut": 0.2},
+    subsets=True,                                        # also score each subset of endpoints
+    n_outcomes=32, seed=3,
+)
+plan.table           # one row per visit time and assessed set, best first
+plan.endpoint_table  # prior and expected posterior variance per target endpoint
+plan.to_markdown()
+plan.plot()
+```
+
+For each candidate, the twin draws a particle and simulates the scores of every assessed endpoint from it. Given
+the latent state the endpoints are conditionally independent, so the cloud is reweighted by the product of their
+likelihoods. The expected posterior variance of each target's expected score at the horizon then follows by
+averaging. Each endpoint's reduction is a share of its prior variance, so scales do not matter.
+
+The value of a visit is the weighted mean of these shares. Its cost is the visit cost plus the burden of each
+assessed endpoint. The ranking is by value per cost. All candidates share one latent path, one set of particle draws
+and one stream of outcome noise. Differences between candidates are therefore not noise between separate runs. With
+one candidate, one endpoint and unit cost, the value equals the `variance_reduction` of `next_visit` with the same
+seed.
+
+What the ranking means: the expected reduction in the twin's forecast uncertainty under the model, per unit of the
+cost you gave. What it does not mean: a clinical recommendation for when to see a patient. It ignores clinical need,
+patient preference and any benefit of a visit beyond what it teaches the twin. Its quality rests on the model's
+fit, and the values carry Monte Carlo error that falls as `n_outcomes` and the particle count grow.
 
 ## Monitoring, recalibration and relearning
 

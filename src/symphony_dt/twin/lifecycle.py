@@ -20,6 +20,7 @@ Forecast uncertainty is split by the law of total variance into a population par
 rises and its links are monotone, the expected score is monotone in time, so the probability of crossing a clinical
 threshold by time t is the probability that the expected score is past it at t. `next_visit` ranks candidate visit
 times by the preposterior expected reduction in forecast variance at a target horizon (Lindley, 1956).
+`plan_visits` extends this to several endpoints and ranks visits by that reduction per unit of a supplied cost.
 
 Everything here is associational and EXPERIMENTAL. No output is a treatment recommendation.
 """
@@ -46,6 +47,7 @@ from symphony_dt.data.stan_data import Standardisation, build_stan_data, substep
 from symphony_dt.forecast import Forecast, _endpoint_logpdf, _endpoint_rng, global_draws_from_csv
 from symphony_dt.labels import validation
 from symphony_dt.twin.monitor import AdaptiveConformal, CalibrationMonitor
+from symphony_dt.twin.schedule import VisitCost, VisitPlan, plan_visits
 
 __all__ = ["ParticipantTwin", "PopulationDraws", "Visit"]
 
@@ -651,6 +653,40 @@ class ParticipantTwin:
             )
         table = pd.DataFrame(rows)
         return table.sort_values("variance_reduction", ascending=False).reset_index(drop=True) if len(table) else table
+
+    def plan_visits(
+        self,
+        candidates_years: Sequence[float],
+        *,
+        target_years: float = 2.0,
+        endpoints: Sequence[str] | None = None,
+        weights: Mapping[str, float] | None = None,
+        visit_cost: VisitCost = 1.0,
+        assessment_cost: Mapping[str, float] | None = None,
+        assess: Sequence[str] | None = None,
+        subsets: bool = False,
+        n_outcomes: int = 32,
+        seed: int = 3,
+    ) -> VisitPlan:
+        """Rank candidate visits over several endpoints by expected variance reduction per unit cost.
+
+        See `symphony_dt.twin.schedule.plan_visits` for the arguments and the method.
+
+        Validation: EXPERIMENTAL.
+        """
+        return plan_visits(
+            self,
+            candidates_years,
+            target_years=target_years,
+            endpoints=endpoints,
+            weights=weights,
+            visit_cost=visit_cost,
+            assessment_cost=assessment_cost,
+            assess=assess,
+            subsets=subsets,
+            n_outcomes=n_outcomes,
+            seed=seed,
+        )
 
     def status(self) -> dict[str, Any]:
         """Return the twin's state in brief: visits, time, effective sample sizes and monitors.

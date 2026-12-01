@@ -39,6 +39,7 @@ __all__ = [
     "plot_subgroup_calibration",
     "plot_trace",
     "plot_trajectory",
+    "plot_visit_plan",
     "save_figure",
 ]
 
@@ -242,6 +243,31 @@ def plot_decision_curve(result: Any, *, endpoint: str | None = None, ax: Any = N
     ax.set_ylabel("Net benefit")
     ax.set_title(endpoint)
     ax.legend(frameon=False)
+    return ax
+
+
+@validation("EXPERIMENTAL")
+def plot_visit_plan(plan: Any, *, ax: Any = None) -> Any:
+    """Plot expected variance reduction per unit cost against candidate visit time.
+
+    `plan` is a VisitPlan. Each set of assessed endpoints is one line, and the best option is ringed.
+
+    Validation: EXPERIMENTAL.
+    """
+    ax = _axes(ax)
+    table = plan.table
+    colours = list(PALETTE.values())
+    for i, (assess, rows) in enumerate(table.groupby("assess", sort=False)):
+        rows = rows.sort_values("visit_in_years")
+        x, y = rows["visit_in_years"].to_numpy(float), rows["value_per_cost"].to_numpy(float)
+        ax.plot(x, y, marker="o", color=colours[i % len(colours)], label=str(assess))
+    if len(table):
+        best = table.iloc[0]
+        ax.scatter([best["visit_in_years"]], [best["value_per_cost"]], s=160, facecolor="none", edgecolor="black")
+        ax.legend(frameon=False, title="assessed")
+    ax.axhline(0.0, color="#777777", lw=0.8, ls=":")
+    ax.set_xlabel("Visit time (years after the latest visit)")
+    ax.set_ylabel("Variance reduction per unit cost")
     return ax
 
 

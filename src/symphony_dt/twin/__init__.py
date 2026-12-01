@@ -6,6 +6,7 @@ Everything in this package is EXPERIMENTAL. Forecasts are associational; nothing
 from symphony_dt.twin.lifecycle import ParticipantTwin, PopulationDraws, Visit
 from symphony_dt.twin.monitor import AdaptiveConformal, CalibrationMonitor, RelearnDecision, RelearnPolicy
 from symphony_dt.twin.registry import TwinRegistry
+from symphony_dt.twin.schedule import VisitPlan, plan_visits
 
 __all__ = [
     "AdaptiveConformal",
@@ -16,4 +17,6 @@ __all__ = [
     "RelearnPolicy",
     "TwinRegistry",
     "Visit",
+    "VisitPlan",
+    "plan_visits",
 ]
