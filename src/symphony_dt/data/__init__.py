@@ -1,6 +1,18 @@
 """Data layer: the canonical dataset, instruments, envelope, harmonisation, Stan data and simulation."""
 
 from symphony_dt.data.dataset import VALIDATION_RULES, TwinDataset, participant_sort_key
+from symphony_dt.data.discrete import (
+    PD_BB_PRIOR,
+    PRACTICE_ENDPOINT,
+    PRACTICE_TAU_YEARS,
+    DiscreteCohort,
+    beta_binomial_moments,
+    discrete_stan_data,
+    draw_discrete_prior,
+    practice_weights,
+    simulate_discrete_cohort,
+    simulate_discrete_replicate,
+)
 from symphony_dt.data.eligibility import (
     AgeRange,
     CohortIn,
@@ -57,7 +69,10 @@ from symphony_dt.data.stan_data import (
 
 __all__ = [
     "ENVELOPE_CODES",
+    "PD_BB_PRIOR",
     "PD_V2_ENVELOPE",
+    "PRACTICE_ENDPOINT",
+    "PRACTICE_TAU_YEARS",
     "VALIDATION_RULES",
     "AgeRange",
     "CohortIn",
@@ -65,6 +80,7 @@ __all__ = [
     "Crosswalk",
     "CustomRule",
     "DataProfile",
+    "DiscreteCohort",
     "DomainClassifierResult",
     "EligibilityCriteria",
     "EligibilityResult",
@@ -85,13 +101,16 @@ __all__ = [
     "UnitConverter",
     "VisitPattern",
     "apply_eligibility",
+    "beta_binomial_moments",
     "build_stan_data",
     "check_envelope",
     "convert_units",
     "coupling_matrix",
     "covariate_shift",
     "default_registry",
+    "discrete_stan_data",
     "domain_classifier_auc",
+    "draw_discrete_prior",
     "draw_prior",
     "dt_years_from_days",
     "flatten_theta",
@@ -100,9 +119,12 @@ __all__ = [
     "initial_values",
     "participant_features",
     "participant_sort_key",
+    "practice_weights",
     "profile",
     "rule_from_dict",
     "simulate_cohort",
+    "simulate_discrete_cohort",
+    "simulate_discrete_replicate",
     "simulate_replicate",
     "standardised_differences",
     "substeps_days",

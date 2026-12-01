@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 229 TESTED, 20 EXPERIMENTAL.
+Counts: 43 VALIDATED, 231 TESTED, 26 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -33,6 +33,7 @@ Counts: 43 VALIDATED, 229 TESTED, 20 EXPERIMENTAL.
 | `calibration.sbc.chi_squared_uniformity` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `calibration.sbc.judge` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.ks_uniformity` | <span class="validation-TESTED">TESTED</span> |
+| `calibration.sbc.pd_bb_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `calibration.sbc.pd_v2_prior_design` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.rank_histogram_bands` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.run_sbc` | <span class="validation-TESTED">TESTED</span> |
@@ -47,6 +48,13 @@ Counts: 43 VALIDATED, 229 TESTED, 20 EXPERIMENTAL.
 | `config.ModelConfig` | <span class="validation-VALIDATED">VALIDATED</span> |
 | `data.dataset.TwinDataset` | <span class="validation-TESTED">TESTED</span> |
 | `data.dataset.participant_sort_key` | <span class="validation-TESTED">TESTED</span> |
+| `data.discrete.DiscreteCohort` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.discrete.beta_binomial_moments` | <span class="validation-TESTED">TESTED</span> |
+| `data.discrete.discrete_stan_data` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.discrete.draw_discrete_prior` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.discrete.practice_weights` | <span class="validation-TESTED">TESTED</span> |
+| `data.discrete.simulate_discrete_cohort` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.discrete.simulate_discrete_replicate` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `data.eligibility.AgeRange` | <span class="validation-TESTED">TESTED</span> |
 | `data.eligibility.CohortIn` | <span class="validation-TESTED">TESTED</span> |
 | `data.eligibility.CustomRule` | <span class="validation-TESTED">TESTED</span> |

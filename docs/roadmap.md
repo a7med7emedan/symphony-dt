@@ -196,3 +196,10 @@ health. It reports the cohort mean and the share meeting the event rule per endp
 `simulate_prognostic_trial` adds a known effect in a simulated randomised trial from pd_v2. It compares the
 unadjusted estimate with ANCOVA on the score, as in prognostic covariate adjustment. The table reports observed and
 expected variance ratios. See [Evaluate](guide/evaluate.md).
+
+### Discrete observation model with a practice-effect term (DONE, not yet released)
+
+pd_bb is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process and gives each sum
+score a beta-binomial likelihood, so floors and ceilings carry mass. MoCA has a transient practice term that fades
+with the time since the previous test. The package simulates from it, converts pd_v2 data blocks and provides an
+SBC design, with compile, fit and SBC smoke tests. See [Models](guide/models.md).
