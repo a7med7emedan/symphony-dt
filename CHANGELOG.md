@@ -44,6 +44,9 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `delta_adjustment`, `DeltaAdjustment`, `WORSE_DIRECTION`, `DEFAULT_DELTAS`, `DELTA_SUMMARIES` and
   `plot_delta_adjustment`: sensitivity of cohort summaries to data missing not at random, by delta adjustment of
   imputed outcomes, with tipping points (TESTED).
+- `prognostic_scores`, `prognostic_trial`, `simulate_prognostic_trial`, `PrognosticTrial` and
+  `plot_prognostic_trial`: prognostic scores per participant from baseline data only, and their use for covariate
+  adjustment in a simulated randomised trial, with variance ratios against 1 minus rho squared (TESTED).
 
 ### Documentation
 

@@ -273,3 +273,48 @@ from missing at random, with no causal or treatment claim. Whether a delta is pl
 The building blocks are public: `crps_ensemble`, `interval_coverage`, `fit_lmm_em`, `event_probability`,
 `auc_with_ties`, `net_benefit`, `predictive_log_density`, `bootstrap_mean`, `psis` and
 `fit_generalized_pareto`, `powerscale_log_weights` and `cjs_distance`.
+
+## Prognostic scores for trial adjustment (TESTED)
+
+A randomised comparison of two arms is unbiased without adjustment. Its precision can still improve when the
+analysis adjusts for a good prediction of each participant's outcome. Schuler and colleagues (2022) call this
+prognostic covariate adjustment. The EMA qualified the procedure, as PROCOVA, in a CHMP opinion of September 2022.
+
+`prognostic_scores` gives one score per participant and endpoint. It is the mean, or the median, of the twin's
+predictive distribution at a fixed horizon after baseline. From a dataset it first drops every visit after
+`baseline_days`. It then builds a twin per participant on the population you pass. Pass the population fit's
+`standardisation`, so no post-baseline value enters a score. A `Forecast`, or a list of them, also works, as long as
+its horizons count from baseline.
+
+```python
+from symphony_dt.evaluate import prognostic_scores, simulate_prognostic_trial
+from symphony_dt.twin import PopulationDraws
+
+population = PopulationDraws.from_fit(fit)            # fitted on data independent of the trial
+scores = prognostic_scores(dataset, population, horizon_years=2.0, endpoints=["updrs3"],
+                           standardisation=fit_standardisation)
+
+trial = simulate_prognostic_trial(200, endpoint="updrs3", horizon_years=2.0, effect=-3.0, seed=0)
+print(trial.to_markdown())
+trial.plot()
+```
+
+`simulate_prognostic_trial` simulates a cohort from pd_v2, with one visit at baseline and one at the horizon. The
+twin scores each participant from baseline data only. By default it runs on the generating parameters, an oracle
+population as in the benchmark. Participants are randomised 1:1 and a known constant is added to the treated arm's
+outcome. Three estimators are compared: the difference in means, ANCOVA on the score and ANCOVA on the baseline
+value. `prognostic_trial` runs the same comparison on your own simulated frame.
+
+Each row of the table gives the estimate, its standard error and a t interval. Standard errors are model based by
+default; `se="hc1"` gives the HC1 sandwich. The variance ratio compares each standard error with the unadjusted one.
+The table also gives rho, the correlation of covariate and outcome in the control arm. The theoretical ratio is
+1 minus rho squared, and rho squared is the implied share of sample size saved. Further randomisations of the
+same participants give an empirical variance ratio and the bias against the simulated effect.
+
+The tests check the estimators against closed forms. A score equal to the outcome's noise-free mean reaches a
+variance ratio of 1 minus rho squared, without bias. A score of pure noise leaves the variance unchanged on average.
+Changing any post-baseline value leaves every score unchanged.
+
+The output is a precision gain in a simulated trial under the model. The effect, the outcomes and the randomisation
+are all simulated. It is not a claim about any real trial, treatment or intervention. An oracle score is a best case,
+and a score from a fit on other data will correlate less with the outcome.
