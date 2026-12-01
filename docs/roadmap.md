@@ -161,3 +161,11 @@ the rule's own call. Applicability concerns are rated and combined the same way.
 It weighs several endpoints, each by its reduction as a share of its prior variance. The cost adds a visit cost to
 the burden of each assessed endpoint. The ranking describes forecast uncertainty under the model, not when a patient
 should be seen. See [The living twin](guide/twin.md).
+
+### Model credibility plan (DONE, not yet released)
+
+`credibility_plan` writes a plan in the style of ASME V&V 40. Its inputs are a question of interest, a context of
+use, model influence and decision consequence. Model risk comes from a small illustrative matrix and sets a goal for each
+credibility factor under verification, validation and applicability. Evidence is filled from run manifests where they
+record it, each item citing its manifest, and the rest is left to be supplied. See
+[Governance and reports](guide/governance.md).
