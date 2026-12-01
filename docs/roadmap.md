@@ -154,3 +154,10 @@ interval. See [Data](guide/data.md).
 for the development or the evaluation part. An assessor can override any judgement, and the reason is kept beside
 the rule's own call. Applicability concerns are rated and combined the same way. See
 [Governance and reports](guide/governance.md).
+
+### Cost-aware visit planning (DONE, not yet released)
+
+`plan_visits` ranks candidate visits for a living twin by the expected reduction in forecast variance per unit cost.
+It weighs several endpoints, each by its reduction as a share of its prior variance. The cost adds a visit cost to
+the burden of each assessed endpoint. The ranking describes forecast uncertainty under the model, not when a patient
+should be seen. See [The living twin](guide/twin.md).

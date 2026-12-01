@@ -27,6 +27,9 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `probast_items`, `probast_appraisal`, `ProbastAppraisal`, `PROBAST_CITATION` and `PROBAST_AI_CITATION`: a
   PROBAST+AI appraisal helper with paraphrased signalling prompts, domain and overall judgements, recorded
   overrides and applicability concerns (TESTED).
+- `ParticipantTwin.plan_visits`, `plan_visits`, `VisitPlan` and `plot_visit_plan`: candidate visits ranked by the
+  expected reduction in forecast variance over several endpoints per unit of a supplied visit and assessment cost
+  (EXPERIMENTAL).
 
 ### Documentation
 

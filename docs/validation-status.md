@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 209 TESTED, 14 EXPERIMENTAL.
+Counts: 43 VALIDATED, 209 TESTED, 17 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -252,6 +252,7 @@ Counts: 43 VALIDATED, 209 TESTED, 14 EXPERIMENTAL.
 | `plots.plot_subgroup_calibration` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_trace` | <span class="validation-TESTED">TESTED</span> |
 | `plots.plot_trajectory` | <span class="validation-TESTED">TESTED</span> |
+| `plots.plot_visit_plan` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `plots.save_figure` | <span class="validation-TESTED">TESTED</span> |
 | `report.figure_to_html` | <span class="validation-TESTED">TESTED</span> |
 | `report.html_report` | <span class="validation-TESTED">TESTED</span> |
@@ -276,3 +277,5 @@ Counts: 43 VALIDATED, 209 TESTED, 14 EXPERIMENTAL.
 | `twin.monitor.RelearnDecision` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `twin.monitor.RelearnPolicy` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `twin.registry.TwinRegistry` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `twin.schedule.VisitPlan` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `twin.schedule.plan_visits` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
