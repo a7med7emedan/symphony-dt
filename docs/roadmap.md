@@ -147,3 +147,10 @@ with ArviZ 0.x and 1.x. See [Input and output](guide/io.md).
 mean differences of covariates, baseline scores and follow-up features. It also gives the envelope codes of each
 cohort and the external share inside the central development range. A cross-fitted domain classifier gives an AUC with a bootstrap
 interval. See [Data](guide/data.md).
+
+### PROBAST+AI appraisal helper (DONE, not yet released)
+
+`probast_appraisal` turns answers to paraphrased PROBAST+AI signalling prompts into domain and overall judgements,
+for the development or the evaluation part. An assessor can override any judgement, and the reason is kept beside
+the rule's own call. Applicability concerns are rated and combined the same way. See
+[Governance and reports](guide/governance.md).

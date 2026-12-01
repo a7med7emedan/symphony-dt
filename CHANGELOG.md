@@ -24,6 +24,9 @@ All notable changes are recorded here. The project follows semantic versioning.
 - `covariate_shift`, `participant_features`, `standardised_differences`, `domain_classifier_auc`,
   `CovariateShiftReport`, `DomainClassifierResult` and `plot_covariate_shift`: covariate-shift diagnostics between a
   development and an external cohort, in aggregates only (TESTED).
+- `probast_items`, `probast_appraisal`, `ProbastAppraisal`, `PROBAST_CITATION` and `PROBAST_AI_CITATION`: a
+  PROBAST+AI appraisal helper with paraphrased signalling prompts, domain and overall judgements, recorded
+  overrides and applicability concerns (TESTED).
 
 ### Documentation
 
