@@ -203,3 +203,10 @@ pd_bb is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 la
 score a beta-binomial likelihood, so floors and ceilings carry mass. MoCA has a transient practice term that fades
 with the time since the previous test. The package simulates from it, converts pd_v2 data blocks and provides an
 SBC design, with compile, fit and SBC smoke tests. See [Models](guide/models.md).
+
+### Joint model of scores, dropout and death (DONE, not yet released)
+
+pd_jm is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process and observation model.
+Competing hazards of dropout and death depend on the latent state, so loss to follow-up enters the likelihood. The
+package simulates informative exits exactly, converts pd_v2 data blocks and provides an SBC design, with compile,
+fit and SBC smoke tests. See [Models](guide/models.md).

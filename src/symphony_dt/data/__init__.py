@@ -37,6 +37,19 @@ from symphony_dt.data.envelope import (
 )
 from symphony_dt.data.harmonise import Crosswalk, UnitConverter, convert_units, harmonise
 from symphony_dt.data.instruments import Instrument, InstrumentRegistry, default_registry
+from symphony_dt.data.joint import (
+    EXIT_CAUSES,
+    PD_JM_PRIOR,
+    JointCohort,
+    cumulative_incidence,
+    draw_joint_prior,
+    exit_hazards,
+    exit_log_likelihood,
+    exit_summary,
+    joint_stan_data,
+    simulate_joint_cohort,
+    simulate_joint_replicate,
+)
 from symphony_dt.data.profile import DataProfile, profile
 from symphony_dt.data.shift import (
     CovariateShiftReport,
@@ -69,7 +82,9 @@ from symphony_dt.data.stan_data import (
 
 __all__ = [
     "ENVELOPE_CODES",
+    "EXIT_CAUSES",
     "PD_BB_PRIOR",
+    "PD_JM_PRIOR",
     "PD_V2_ENVELOPE",
     "PRACTICE_ENDPOINT",
     "PRACTICE_TAU_YEARS",
@@ -89,6 +104,7 @@ __all__ = [
     "EnvelopeWarning",
     "Instrument",
     "InstrumentRegistry",
+    "JointCohort",
     "MaxGap",
     "MinEndpointObservations",
     "MinFollowUp",
@@ -107,16 +123,22 @@ __all__ = [
     "convert_units",
     "coupling_matrix",
     "covariate_shift",
+    "cumulative_incidence",
     "default_registry",
     "discrete_stan_data",
     "domain_classifier_auc",
     "draw_discrete_prior",
+    "draw_joint_prior",
     "draw_prior",
     "dt_years_from_days",
+    "exit_hazards",
+    "exit_log_likelihood",
+    "exit_summary",
     "flatten_theta",
     "h_max_in_days",
     "harmonise",
     "initial_values",
+    "joint_stan_data",
     "participant_features",
     "participant_sort_key",
     "practice_weights",
@@ -125,6 +147,8 @@ __all__ = [
     "simulate_cohort",
     "simulate_discrete_cohort",
     "simulate_discrete_replicate",
+    "simulate_joint_cohort",
+    "simulate_joint_replicate",
     "simulate_replicate",
     "standardised_differences",
     "substeps_days",

@@ -52,3 +52,43 @@ not been done.
 Beta-binomial models for bounded health scores were described by Arostegui, Nunez-Anton and Quintana (2007).
 Practice effects under serial cognitive testing are reviewed by Goldberg and colleagues (2015). Read the
 assumptions and limits on the model card with `model_card("pd_bb")`.
+
+## pd_jm: a joint model of scores, dropout and death (EXPERIMENTAL)
+
+People who progress faster may leave a study sooner, through dropout or death. A model that ignores this treats the
+remaining scores as if loss to follow-up were unrelated to disease. pd_jm keeps the pd_v2 latent process and
+observation model and adds two competing exit causes. It is registered beside pd_v2 under its own name and digest.
+
+With x = inv_logit(s), the hazard per year of dropout (e = 1) and of death (e = 2) is
+exp(alpha0_e + alpha_e . x). Each alpha_e has one entry per domain, the change in the log hazard across that
+domain's whole range. The hazard is held at its value at the start of each grid step. Each participant's grid runs
+to the end of follow-up, which may lie after the last visit. `exit_status` is 0 for no exit, 1 for dropout and 2 for
+death. The likelihood adds minus the cumulative hazard and, at an exit, the log hazard of its cause.
+
+```python
+from symphony_dt.data import exit_summary, joint_stan_data, simulate_joint_cohort
+from symphony_dt.fit import fit
+
+cohort = simulate_joint_cohort(60, seed=1)  # scores with informative exits from the pd_jm prior
+print(exit_summary(cohort.stan_data.data))
+result = fit(cohort.stan_data, model="pd_jm", chains=4)
+print(result.draws("alpha.1.1").mean())  # motor association of the dropout hazard
+
+block = joint_stan_data(stan_data, exit_status, exit_gap_days)  # from build_stan_data
+```
+
+The simulator draws each exit time exactly under the piecewise constant hazard. Later visits after an exit are never
+seen. `joint_stan_data` adds exits to a pd_v2 data block. It appends the gap from the last visit to the end of
+follow-up as extra grid steps. Setting `exit_in_likelihood=0` drops the exit terms, which gives the pd_v2 likelihood
+on the same grid for comparison.
+
+`exit_hazards`, `exit_log_likelihood` and `cumulative_incidence` give the same quantities in Python. The tests check
+the simulator against the competing risks incidence, lambda_e / Lambda times (1 - exp(-Lambda t)), for constant
+hazards.
+
+`pd_jm_prior_design` is the simulation-based calibration design for pd_jm. A smoke run with `require_gates=False`
+checks the machinery on a few replicates. It is not a calibration result. A full-size run has not been done.
+
+The shared latent structure follows joint models of longitudinal and time-to-event data. Henderson, Diggle and
+Dobson (2000) and Rizopoulos (2012) set these out. Competing risks use cause-specific hazards, as described by Putter,
+Fiocco and Geskus (2007). Read the assumptions and limits on the model card with `model_card("pd_jm")`.
