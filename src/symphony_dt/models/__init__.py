@@ -3,7 +3,8 @@
 pd_v2 is registered at import. Its Stan files are checked against their sha256 when
 `symphony_dt.models.pd_v2` is imported, and again by `get_model`. New models are registered
 beside it with their own name and digest; the frozen files are never edited. pd_bb, an
-EXPERIMENTAL discrete observation model, is registered the same way.
+EXPERIMENTAL discrete observation model, and pd_jm, an EXPERIMENTAL joint model of scores,
+dropout and death, are registered the same way.
 """
 
 from __future__ import annotations
@@ -169,6 +170,24 @@ def _register_pd_bb() -> None:
 
 
 _register_pd_bb()
+
+
+def _register_pd_jm() -> None:
+    from symphony_dt.models import pd_jm
+
+    register_model(
+        ModelSpec(
+            name="pd_jm",
+            programs={"model": pd_jm.HERE / "model.stan"},
+            digests={"model": pd_jm.MODEL_SHA256},
+            card=pd_jm.CARD,
+            description="pd_v2 joined to competing hazards of dropout and death driven by the latent state",
+            validation="EXPERIMENTAL",
+        )
+    )
+
+
+_register_pd_jm()
 
 
 @validation("TESTED")

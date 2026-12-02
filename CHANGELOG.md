@@ -52,6 +52,11 @@ All notable changes are recorded here. The project follows semantic versioning.
   `simulate_discrete_cohort`, `simulate_discrete_replicate`, `draw_discrete_prior`, `discrete_stan_data`,
   `DiscreteCohort` and `pd_bb_prior_design` (EXPERIMENTAL), and `practice_weights` and `beta_binomial_moments`
   (TESTED). pd_v2 is unchanged.
+- The `pd_jm` model, registered beside pd_v2 with its own digest and card: pd_v2 latent dynamics and observation
+  model joined to competing hazards of dropout and death that depend on the latent state (EXPERIMENTAL). With it
+  come `simulate_joint_cohort`, `simulate_joint_replicate`, `draw_joint_prior`, `joint_stan_data`, `JointCohort`
+  and `pd_jm_prior_design` (EXPERIMENTAL), and `exit_hazards`, `exit_log_likelihood`, `cumulative_incidence` and
+  `exit_summary` (TESTED). pd_v2 is unchanged.
 
 ### Documentation
 
