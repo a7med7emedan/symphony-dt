@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 235 TESTED, 32 EXPERIMENTAL.
+Counts: 43 VALIDATED, 241 TESTED, 36 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -23,6 +23,9 @@ Counts: 43 VALIDATED, 235 TESTED, 32 EXPERIMENTAL.
 | `calibration.identifiability.pd_v2_prior_draws` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.identifiability.posterior_contraction` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.identifiability.posterior_z_score` | <span class="validation-TESTED">TESTED</span> |
+| `calibration.marginal.MarginalComparison` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `calibration.marginal.marginal_comparison` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `calibration.marginal.sampled_dimension` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.ppc.boundary_statistics` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.ppc.pit_values` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.ppc.ppc_coverage` | <span class="validation-TESTED">TESTED</span> |
@@ -35,6 +38,7 @@ Counts: 43 VALIDATED, 235 TESTED, 32 EXPERIMENTAL.
 | `calibration.sbc.ks_uniformity` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.pd_bb_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `calibration.sbc.pd_jm_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `calibration.sbc.pd_kf_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `calibration.sbc.pd_v2_prior_design` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.rank_histogram_bands` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.run_sbc` | <span class="validation-TESTED">TESTED</span> |
@@ -88,6 +92,12 @@ Counts: 43 VALIDATED, 235 TESTED, 32 EXPERIMENTAL.
 | `data.joint.joint_stan_data` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `data.joint.simulate_joint_cohort` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `data.joint.simulate_joint_replicate` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.marginal.conditional_log_likelihood` | <span class="validation-TESTED">TESTED</span> |
+| `data.marginal.kalman_log_likelihood` | <span class="validation-TESTED">TESTED</span> |
+| `data.marginal.marginal_step_moments` | <span class="validation-TESTED">TESTED</span> |
+| `data.marginal.monte_carlo_log_likelihood` | <span class="validation-TESTED">TESTED</span> |
+| `data.marginal.participant_rates` | <span class="validation-TESTED">TESTED</span> |
+| `data.marginal.pd_kf_log_likelihood` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `data.profile.DataProfile` | <span class="validation-TESTED">TESTED</span> |
 | `data.profile.profile` | <span class="validation-TESTED">TESTED</span> |
 | `data.shift.CovariateShiftReport` | <span class="validation-TESTED">TESTED</span> |

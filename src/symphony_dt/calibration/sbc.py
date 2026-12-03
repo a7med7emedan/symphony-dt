@@ -32,6 +32,7 @@ __all__ = [
     "ks_uniformity",
     "pd_bb_prior_design",
     "pd_jm_prior_design",
+    "pd_kf_prior_design",
     "pd_v2_prior_design",
     "rank_histogram_bands",
     "run_sbc",
@@ -493,6 +494,83 @@ def pd_jm_prior_design(
         result = fit(
             data,
             model="pd_jm",
+            chains=chains,
+            iter_warmup=iter_warmup,
+            iter_sampling=iter_sampling,
+            seed=seed,
+            output_dir=root / f"rep-{seed}",
+        )
+        if require_gates and not result.gates().meets_min_retained:
+            return None
+        frames = [pd.read_csv(f, comment="#") for f in result.csv_files]
+        frame = pd.concat(frames, ignore_index=True)
+        return {c: frame[c].to_numpy() for c in frame.columns if not c.endswith("__")}
+
+    return SBCDesign(generator=generator, fitter=fitter, regime="prior")
+
+
+@validation("EXPERIMENTAL")
+def pd_kf_prior_design(
+    n_participants: int = 60,
+    *,
+    chains: int = 4,
+    iter_warmup: int = 300,
+    iter_sampling: int = 300,
+    patterns: Sequence[Any] | None = None,
+    config: Any = None,
+    require_gates: bool = True,
+    output_root: str | None = None,
+) -> SBCDesign:
+    """Return a prior-regime SBC design that fits pd_kf to data simulated from pd_v2.
+
+    Each replicate draws the global parameters from the pd_v2 prior and simulates with the exact
+    pd_v2 process. The fitter runs `symphony_dt.fit.fit` on pd_kf, which integrates the innovations
+    out approximately. Rank uniformity then checks the approximation as well as the sampler. The
+    fitter returns None when the convergence gates fail, unless `require_gates` is False. Turn the
+    gates off only for a smoke run of the machinery, never for a calibration claim.
+
+    Validation: EXPERIMENTAL.
+    """
+    import tempfile
+    from pathlib import Path
+
+    from symphony_dt.config import ModelConfig
+    from symphony_dt.data.simulate import (
+        draw_prior,
+        flatten_theta,
+        simulate_replicate,
+        synthetic_visit_patterns,
+    )
+    from symphony_dt.data.stan_data import StanData
+
+    cfg = config or ModelConfig.primary()
+    pats = list(patterns) if patterns is not None else synthetic_visit_patterns(200, np.random.default_rng(1))
+
+    def generator(rng: np.random.Generator) -> tuple[Any, dict[str, float]]:
+        theta = draw_prior(rng, 0, cfg.hyperparameters())
+        data = simulate_replicate(
+            pats,
+            n_participants,
+            theta,
+            rng,
+            censored=cfg.censored,
+            state_dependent_sigma=cfg.state_dependent_sigma,
+            ledd_in_mu_U=cfg.ledd_in_mu_U,
+            sigma_xbar=cfg.sigma_xbar,
+        )
+        flat = {
+            k.replace("[", ".").replace("]", "").replace(",", "."): v
+            for k, v in flatten_theta({k: v for k, v in theta.items() if k != "Amat"}).items()
+        }
+        return StanData(data), flat
+
+    def fitter(data: Any, seed: int) -> dict[str, NDArray[Any]] | None:
+        from symphony_dt.fit import fit
+
+        root = Path(output_root or tempfile.mkdtemp(prefix="sdt-sbc-kf-"))
+        result = fit(
+            data,
+            model="pd_kf",
             chains=chains,
             iter_warmup=iter_warmup,
             iter_sampling=iter_sampling,

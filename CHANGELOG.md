@@ -57,6 +57,11 @@ All notable changes are recorded here. The project follows semantic versioning.
   come `simulate_joint_cohort`, `simulate_joint_replicate`, `draw_joint_prior`, `joint_stan_data`, `JointCohort`
   and `pd_jm_prior_design` (EXPERIMENTAL), and `exit_hazards`, `exit_log_likelihood`, `cumulative_incidence` and
   `exit_summary` (TESTED). pd_v2 is unchanged.
+- The `pd_kf` model, registered beside pd_v2 with its own digest and card: pd_v2 latent dynamics, priors and data
+  block, with the process innovations integrated out per participant by an extended Kalman filter (EXPERIMENTAL).
+  With it come `pd_kf_log_likelihood`, `pd_kf_prior_design`, `marginal_comparison` and `MarginalComparison`
+  (EXPERIMENTAL), and `kalman_log_likelihood`, `marginal_step_moments`, `participant_rates`,
+  `conditional_log_likelihood`, `monte_carlo_log_likelihood` and `sampled_dimension` (TESTED). pd_v2 is unchanged.
 
 ### Documentation
 

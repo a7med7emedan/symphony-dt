@@ -50,6 +50,14 @@ from symphony_dt.data.joint import (
     simulate_joint_cohort,
     simulate_joint_replicate,
 )
+from symphony_dt.data.marginal import (
+    conditional_log_likelihood,
+    kalman_log_likelihood,
+    marginal_step_moments,
+    monte_carlo_log_likelihood,
+    participant_rates,
+    pd_kf_log_likelihood,
+)
 from symphony_dt.data.profile import DataProfile, profile
 from symphony_dt.data.shift import (
     CovariateShiftReport,
@@ -120,6 +128,7 @@ __all__ = [
     "beta_binomial_moments",
     "build_stan_data",
     "check_envelope",
+    "conditional_log_likelihood",
     "convert_units",
     "coupling_matrix",
     "covariate_shift",
@@ -139,8 +148,13 @@ __all__ = [
     "harmonise",
     "initial_values",
     "joint_stan_data",
+    "kalman_log_likelihood",
+    "marginal_step_moments",
+    "monte_carlo_log_likelihood",
     "participant_features",
+    "participant_rates",
     "participant_sort_key",
+    "pd_kf_log_likelihood",
     "practice_weights",
     "profile",
     "rule_from_dict",

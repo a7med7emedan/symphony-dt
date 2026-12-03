@@ -92,3 +92,43 @@ checks the machinery on a few replicates. It is not a calibration result. A full
 The shared latent structure follows joint models of longitudinal and time-to-event data. Henderson, Diggle and
 Dobson (2000) and Rizopoulos (2012) set these out. Competing risks use cause-specific hazards, as described by Putter,
 Fiocco and Geskus (2007). Read the assumptions and limits on the model card with `model_card("pd_jm")`.
+
+## pd_kf: pd_v2 with the innovations integrated out (EXPERIMENTAL)
+
+pd_v2 samples three innovations per grid step, so the number of parameters grows with follow-up. pd_kf keeps the
+pd_v2 latent process, priors, observation model and data block. It integrates the innovations out per participant
+with an extended Kalman filter. The start states and rate deviations are still sampled. The model is registered
+beside pd_v2 under its own name and digest, and any pd_v2 data block can be passed to it.
+
+Over each grid step the filter moves the state mean by the pd_v2 drift and its covariance by the linearised map.
+It adds the exact variance of one pd_v2 step from a known state. Each score is read at the predictive mean with
+the pd_v2 truncated or censored density, widened by the state uncertainty. The state is then updated by the Kalman
+gain. With no process noise the filter is exact and equals the pd_v2 likelihood.
+
+```python
+from symphony_dt.calibration import marginal_comparison
+from symphony_dt.data import simulate_cohort
+from symphony_dt.fit import fit
+
+cohort = simulate_cohort(60, seed=1)  # simulated with the exact pd_v2 process
+result = fit(cohort.stan_data, model="pd_kf", chains=4)
+
+comparison = marginal_comparison(cohort.stan_data, cohort.truth(), chains=4)
+print(comparison.to_markdown())  # dimension, wall time, ESS per second, R-hat, coverage
+```
+
+`marginal_comparison` fits pd_v2 and pd_kf to one cohort. It reports the sampled dimension, sampling time and the
+lowest bulk ESS of the globals per second. It also gives the worst R-hat, the divergences and the share of true
+globals inside their 90 percent intervals. One cohort gives a rough view only. `pd_kf_prior_design` simulates with
+the exact pd_v2 process and fits pd_kf. Its rank uniformity then tests the approximation as well as the sampler. A
+full-size run has not been done.
+
+`pd_kf_log_likelihood` computes the same marginal likelihood in Python. `conditional_log_likelihood` is the pd_v2
+likelihood given the innovations, and `monte_carlo_log_likelihood` averages it over innovations drawn from their
+prior. The tests use that average as the reference for the filter. They also check `kalman_log_likelihood`
+against the exact joint Gaussian of a linear model, and `marginal_step_moments` against simulated steps.
+
+The filter follows the extended Kalman filter as set out by Särkkä (2013). Integrating latent increments out to
+sample fewer parameters is a common device, and its use here is not claimed as new. The approximation error grows
+with the process noise and the step length. Read the assumptions and limits on the model card with
+`model_card("pd_kf")`.

@@ -210,3 +210,11 @@ pd_jm is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 la
 Competing hazards of dropout and death depend on the latent state, so loss to follow-up enters the likelihood. The
 package simulates informative exits exactly, converts pd_v2 data blocks and provides an SBC design, with compile,
 fit and SBC smoke tests. See [Models](guide/models.md).
+
+### Marginalised innovations by an extended Kalman filter (DONE, not yet released)
+
+pd_kf is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process, priors and data
+block, and integrates the process innovations out per participant with an extended Kalman filter. The sampler no
+longer carries three parameters per grid step. The Python filter is checked against the exact linear Gaussian
+likelihood and a Monte Carlo marginal. `marginal_comparison` fits pd_v2 and pd_kf to one synthetic cohort and
+reports speed and coverage. An SBC design comes with it. See [Models](guide/models.md).
