@@ -7,6 +7,7 @@ from symphony_dt.calibration.identifiability import (
     posterior_contraction,
     posterior_z_score,
 )
+from symphony_dt.calibration.marginal import MarginalComparison, marginal_comparison, sampled_dimension
 from symphony_dt.calibration.ppc import boundary_statistics, pit_values, ppc_coverage, ppc_summary
 from symphony_dt.calibration.sbc import (
     CHI2_ALPHA,
@@ -20,6 +21,7 @@ from symphony_dt.calibration.sbc import (
     ks_uniformity,
     pd_bb_prior_design,
     pd_jm_prior_design,
+    pd_kf_prior_design,
     pd_v2_prior_design,
     rank_histogram_bands,
     run_sbc,
@@ -32,6 +34,7 @@ __all__ = [
     "N_BINS",
     "RANK_DRAWS",
     "IdentifiabilityReport",
+    "MarginalComparison",
     "SBCDesign",
     "SBCResult",
     "SBCVerdict",
@@ -40,8 +43,10 @@ __all__ = [
     "identifiability_report",
     "judge",
     "ks_uniformity",
+    "marginal_comparison",
     "pd_bb_prior_design",
     "pd_jm_prior_design",
+    "pd_kf_prior_design",
     "pd_v2_prior_design",
     "pd_v2_prior_draws",
     "pit_values",
@@ -51,6 +56,7 @@ __all__ = [
     "ppc_summary",
     "rank_histogram_bands",
     "run_sbc",
+    "sampled_dimension",
     "sbc_rank",
     "thin_for_rank",
 ]
