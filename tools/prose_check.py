@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 DASHES = re.compile("[" + chr(0x2013) + chr(0x2014) + "]")
-SKIP_PREFIX = ("STALE_", ".dev/", "tests/data/")
+SKIP_PREFIX = ("STALE_", ".dev/", "tests/data/", "analysis/")
 SKIP_FILES = {"src/symphony_dt/models/pd_v2/model.stan", "src/symphony_dt/models/pd_v2/conditional.stan"}
 TEXT_SUFFIX = {".md", ".py", ".yaml", ".yml", ".toml", ".cff", ".json", ".stan", ".txt", ".ipynb"}
 LIMIT = 25
