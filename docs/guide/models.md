@@ -132,3 +132,54 @@ The filter follows the extended Kalman filter as set out by Särkkä (2013). Int
 sample fewer parameters is a common device, and its use here is not claimed as new. The approximation error grows
 with the process noise and the step length. Read the assumptions and limits on the model card with
 `model_card("pd_kf")`.
+
+## Building a model from a design (TESTED)
+
+A design file names the latent domains, the instruments that read them and the coupling between domains.
+`build_model` turns it into a Stan program of the pd_v2 family. It writes the program, the design and a model card,
+takes the sha256 of the program and registers the model under the design's name. The builder is TESTED. Every model
+it builds is EXPERIMENTAL, since a generated program carries no validation of its own.
+
+```yaml
+name: two_domain
+domains:
+  - {name: motor, code: M}
+  - {name: cognitive, code: C}
+instruments:
+  - {name: updrs3, domain: M, direction: increasing}
+  - {name: moca, domain: C, direction: decreasing}
+  - {name: scopa_aut, domain: M, direction: increasing}
+coupling: [MM, CM]   # affected domain, then driving domain
+n_covariates: 3
+medication: updrs3
+```
+
+```python
+from symphony_dt.data import simulate_cohort
+from symphony_dt.fit import fit
+from symphony_dt.models import build_model, load_design, model_card
+
+spec = build_model(load_design("two_domain.yaml"), "my_models")
+print(model_card("two_domain"))  # structure, priors, design digest and program sha256
+
+cohort = simulate_cohort(60, seed=1)  # three instruments and three covariate rows, as the design needs
+result = fit(cohort.stan_data, model="two_domain", inits="random")
+```
+
+Each coupling entry gives one free parameter. "CM" lets the motor state drive the cognitive rate and becomes `c_CM`.
+Every entry not listed is a structural zero. An instrument with direction "decreasing" falls as severity rises, as
+MoCA does. `medication` names the instrument whose observation mean takes the medication term, or is left out. The
+optional `priors` field overrides single prior scales; `DEFAULT_PRIORS` lists them with the pd_v2 values.
+
+The latent process, priors and observation densities are those of pd_v2. The data block keeps the pd_v2 names, so
+the package's data blocks fit any design with three instruments and three covariate rows. Other sizes need a data
+block built to match. The default prior initial values of `fit` assume the pd_v2 shapes, so pass `inits="random"`.
+
+The design of pd_v2 ships as `DESIGNS / "pd_v2.yaml"` and loads with `pd_v2_design()`. Its program declares the
+same data and parameters with the same priors as the frozen file. Under every observation switch, Stan gives both
+the same log density and gradient. Listing the domains in another order gives the same model with permuted rows,
+which the tests also check. pd_v2 itself is never rebuilt or replaced.
+
+A built model fits only what its design allows. That a design fits the data does not show that its coupling is
+real or that its parameters are identified. Check contraction with `identifiability_report` before reading them.
+Only the population program is generated; no forecast or conditional program comes with it.

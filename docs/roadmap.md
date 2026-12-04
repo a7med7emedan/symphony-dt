@@ -218,3 +218,11 @@ block, and integrates the process innovations out per participant with an extend
 longer carries three parameters per grid step. The Python filter is checked against the exact linear Gaussian
 likelihood and a Monte Carlo marginal. `marginal_comparison` fits pd_v2 and pd_kf to one synthetic cohort and
 reports speed and coverage. An SBC design comes with it. See [Models](guide/models.md).
+
+### Declarative model builder (DONE, not yet released)
+
+`build_model` generates a Stan program of the pd_v2 family from a YAML design. The design names the latent
+domains, the instruments that read them, the direction of each reading and the free coupling entries. The program
+is fingerprinted and registered beside pd_v2 as an EXPERIMENTAL model. The shipped pd_v2 design rebuilds the
+frozen program's data block, parameters and priors, and Stan gives both the same log density. See
+[Models](guide/models.md).

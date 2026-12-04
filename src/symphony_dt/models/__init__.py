@@ -5,7 +5,8 @@ pd_v2 is registered at import. Its Stan files are checked against their sha256 w
 beside it with their own name and digest; the frozen files are never edited. pd_bb, an
 EXPERIMENTAL discrete observation model, and pd_jm, an EXPERIMENTAL joint model of scores,
 dropout and death, are registered the same way. So is pd_kf, an EXPERIMENTAL model whose process
-innovations are integrated out by an extended Kalman filter.
+innovations are integrated out by an extended Kalman filter. `build_model` generates further
+programs of the pd_v2 family from a design file and registers them the same way.
 """
 
 from __future__ import annotations
@@ -22,15 +23,24 @@ from symphony_dt.errors import CmdStanNotFoundError, ModelIntegrityError
 from symphony_dt.labels import validation
 
 __all__ = [
+    "DEFAULT_PRIORS",
+    "DESIGNS",
+    "Domain",
+    "Instrument",
     "ModelConfig",
+    "ModelDesign",
     "ModelSpec",
+    "build_model",
     "cache_dir",
     "cmdstan_path",
     "cmdstan_version",
     "compile_model",
+    "generate_stan",
     "get_model",
     "list_models",
+    "load_design",
     "model_card",
+    "pd_v2_design",
     "register_model",
 ]
 
@@ -284,3 +294,16 @@ def compile_model(name: str = "pd_v2", program: str = "model", *, force: bool = 
         shutil.copyfile(source, stan_file)
     options = {"STAN_THREADS": True} if threads else None
     return cmdstanpy.CmdStanModel(stan_file=str(stan_file), cpp_options=options, force_compile=force)
+
+
+from symphony_dt.models.builder import (  # noqa: E402
+    DEFAULT_PRIORS,
+    DESIGNS,
+    Domain,
+    Instrument,
+    ModelDesign,
+    build_model,
+    generate_stan,
+    load_design,
+    pd_v2_design,
+)

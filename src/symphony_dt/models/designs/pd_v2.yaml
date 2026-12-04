@@ -1,0 +1,16 @@
+# The design of pd_v2. The builder turns it into a program with the same data block,
+# parameters and priors as the frozen pd_v2 model.stan.
+name: pd_v2_built
+description: The pd_v2 structure rebuilt from its design.
+domains:
+  - {name: motor, code: M}
+  - {name: cognitive, code: C}
+  - {name: autonomic, code: N}
+instruments:
+  - {name: updrs3, domain: M, direction: increasing}
+  - {name: moca, domain: C, direction: decreasing}
+  - {name: scopa_aut, domain: N, direction: increasing}
+# Affected domain, then driving domain. c_MC, c_MN and c_NC are structural zeros.
+coupling: [MM, CM, CC, CN, NM, NN]
+n_covariates: 3
+medication: updrs3

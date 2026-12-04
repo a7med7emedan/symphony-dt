@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 241 TESTED, 36 EXPERIMENTAL.
+Counts: 43 VALIDATED, 248 TESTED, 36 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -266,6 +266,13 @@ Counts: 43 VALIDATED, 241 TESTED, 36 EXPERIMENTAL.
 | `labels.validation` | <span class="validation-TESTED">TESTED</span> |
 | `labels.validation_status` | <span class="validation-TESTED">TESTED</span> |
 | `models.ModelSpec` | <span class="validation-TESTED">TESTED</span> |
+| `models.builder.Domain` | <span class="validation-TESTED">TESTED</span> |
+| `models.builder.Instrument` | <span class="validation-TESTED">TESTED</span> |
+| `models.builder.ModelDesign` | <span class="validation-TESTED">TESTED</span> |
+| `models.builder.build_model` | <span class="validation-TESTED">TESTED</span> |
+| `models.builder.generate_stan` | <span class="validation-TESTED">TESTED</span> |
+| `models.builder.load_design` | <span class="validation-TESTED">TESTED</span> |
+| `models.builder.pd_v2_design` | <span class="validation-TESTED">TESTED</span> |
 | `models.cache_dir` | <span class="validation-TESTED">TESTED</span> |
 | `models.cmdstan_path` | <span class="validation-TESTED">TESTED</span> |
 | `models.cmdstan_version` | <span class="validation-TESTED">TESTED</span> |

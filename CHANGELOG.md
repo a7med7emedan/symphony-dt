@@ -62,6 +62,10 @@ All notable changes are recorded here. The project follows semantic versioning.
   With it come `pd_kf_log_likelihood`, `pd_kf_prior_design`, `marginal_comparison` and `MarginalComparison`
   (EXPERIMENTAL), and `kalman_log_likelihood`, `marginal_step_moments`, `participant_rates`,
   `conditional_log_likelihood`, `monte_carlo_log_likelihood` and `sampled_dimension` (TESTED). pd_v2 is unchanged.
+- `ModelDesign`, `Domain`, `Instrument`, `load_design`, `pd_v2_design`, `generate_stan`, `build_model`,
+  `DEFAULT_PRIORS` and `DESIGNS`: a declarative model builder that generates a Stan program of the pd_v2 family
+  from a YAML design of domains, instruments, directions and coupling, then fingerprints and registers it. Built
+  models are labelled EXPERIMENTAL. The shipped pd_v2 design gives the frozen log density and gradient (TESTED).
 
 ### Documentation
 
