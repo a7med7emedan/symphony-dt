@@ -31,6 +31,7 @@ __all__ = [
     "judge",
     "ks_uniformity",
     "pd_bb_prior_design",
+    "pd_grm_prior_design",
     "pd_jm_prior_design",
     "pd_kf_prior_design",
     "pd_v2_prior_design",
@@ -571,6 +572,70 @@ def pd_kf_prior_design(
         result = fit(
             data,
             model="pd_kf",
+            chains=chains,
+            iter_warmup=iter_warmup,
+            iter_sampling=iter_sampling,
+            seed=seed,
+            output_dir=root / f"rep-{seed}",
+        )
+        if require_gates and not result.gates().meets_min_retained:
+            return None
+        frames = [pd.read_csv(f, comment="#") for f in result.csv_files]
+        frame = pd.concat(frames, ignore_index=True)
+        return {c: frame[c].to_numpy() for c in frame.columns if not c.endswith("__")}
+
+    return SBCDesign(generator=generator, fitter=fitter, regime="prior")
+
+
+@validation("EXPERIMENTAL")
+def pd_grm_prior_design(
+    n_participants: int = 40,
+    *,
+    n_items: int = 33,
+    n_cat: int = 5,
+    share_missing: float = 0.0,
+    chains: int = 4,
+    iter_warmup: int = 300,
+    iter_sampling: int = 300,
+    patterns: Sequence[Any] | None = None,
+    require_gates: bool = True,
+    output_root: str | None = None,
+) -> SBCDesign:
+    """Return a prior-regime SBC design for pd_grm, the item-level motor model, on synthetic visits.
+
+    Each replicate draws the global and item parameters from the pd_grm prior and simulates item
+    scores, with each item left blank with probability `share_missing`. The fitter runs
+    `symphony_dt.fit.fit` on pd_grm. It returns None when the convergence gates fail, unless
+    `require_gates` is False. Turn the gates off only for a smoke run of the machinery, never for
+    a calibration claim.
+
+    Validation: EXPERIMENTAL.
+    """
+    import tempfile
+    from pathlib import Path
+
+    from symphony_dt.data.items import draw_grm_prior, simulate_item_replicate
+    from symphony_dt.data.simulate import flatten_theta, synthetic_visit_patterns
+    from symphony_dt.data.stan_data import StanData
+
+    pats = list(patterns) if patterns is not None else synthetic_visit_patterns(200, np.random.default_rng(1))
+
+    def generator(rng: np.random.Generator) -> tuple[Any, dict[str, float]]:
+        theta = draw_grm_prior(rng, 0, n_items=n_items, n_cat=n_cat)
+        data = simulate_item_replicate(pats, n_participants, theta, rng, share_missing=share_missing)
+        flat = {
+            k.replace("[", ".").replace("]", "").replace(",", "."): v
+            for k, v in flatten_theta({k: v for k, v in theta.items() if k != "Amat"}).items()
+        }
+        return StanData(data), flat
+
+    def fitter(data: Any, seed: int) -> dict[str, NDArray[Any]] | None:
+        from symphony_dt.fit import fit
+
+        root = Path(output_root or tempfile.mkdtemp(prefix="sdt-sbc-grm-"))
+        result = fit(
+            data,
+            model="pd_grm",
             chains=chains,
             iter_warmup=iter_warmup,
             iter_sampling=iter_sampling,

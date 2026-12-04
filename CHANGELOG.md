@@ -66,6 +66,12 @@ All notable changes are recorded here. The project follows semantic versioning.
   `DEFAULT_PRIORS` and `DESIGNS`: a declarative model builder that generates a Stan program of the pd_v2 family
   from a YAML design of domains, instruments, directions and coupling, then fingerprints and registers it. Built
   models are labelled EXPERIMENTAL. The shipped pd_v2 design gives the frozen log density and gradient (TESTED).
+- The `pd_grm` model, registered beside pd_v2 with its own digest and card: pd_v2 latent dynamics with a graded
+  response model for the MDS-UPDRS Part III items, and the pd_bb likelihood for MoCA and SCOPA-AUT (EXPERIMENTAL).
+  With it come `simulate_item_cohort`, `simulate_item_replicate`, `draw_grm_prior`, `draw_item_prior`,
+  `item_stan_data`, `ItemCohort` and `pd_grm_prior_design` (EXPERIMENTAL), and `grm_category_probabilities`,
+  `grm_expected_score`, `grm_item_information`, `grm_sum_score_pmf` and `grm_item_parameters` (TESTED). pd_v2 is
+  unchanged.
 
 ### Documentation
 

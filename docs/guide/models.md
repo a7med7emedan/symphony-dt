@@ -183,3 +183,52 @@ which the tests also check. pd_v2 itself is never rebuilt or replaced.
 A built model fits only what its design allows. That a design fits the data does not show that its coupling is
 real or that its parameters are identified. Check contraction with `identifiability_report` before reading them.
 Only the population program is generated; no forecast or conditional program comes with it.
+
+## pd_grm: item-level motor scores (EXPERIMENTAL)
+
+MDS-UPDRS Part III is a sum of 33 item scores, each from 0 (normal) to 4 (severe). pd_grm keeps the pd_v2 latent
+process and reads the motor examination item by item. It is registered beside pd_v2 under its own name and digest,
+and pd_v2 is unchanged.
+
+At a motor visit the trait is eta = a_1 + b_1 s_1, plus the LEDD term when it is switched on. Item j has a
+discrimination alpha_j and increasing thresholds beta_j1 to beta_j4. Under the graded response model of Samejima
+(1969), the chance of a score of c or more is inv_logit(alpha_j (eta - beta_jc)). Floors and ceilings carry mass by
+construction. Only the items that were scored enter the likelihood, so a partly completed form still counts.
+
+The item parameters are anchored so that a_1 and b_1 stay identified. log alpha and the item locations each sum to
+zero over items. Item j has thresholds equal to its location plus a centred ladder of positive gaps. MoCA and
+SCOPA-AUT keep the pd_bb beta-binomial likelihood and its practice term, so `phi` has two entries.
+
+```python
+from symphony_dt.data import (
+    grm_category_probabilities,
+    grm_item_parameters,
+    grm_sum_score_pmf,
+    item_stan_data,
+    simulate_item_cohort,
+)
+from symphony_dt.fit import fit
+
+cohort = simulate_item_cohort(40, seed=1, share_missing=0.1)  # 33 items, one in ten left blank
+result = fit(cohort.stan_data, model="pd_grm", chains=4)
+print(cohort.item_table().head())  # participant, observation row, grid node, item and score
+
+alpha, thresholds = grm_item_parameters(cohort.theta["delta"], cohort.theta["log_alpha"], cohort.theta["beta_gap"])
+probs = grm_category_probabilities(-1.0, alpha, thresholds)  # items by categories
+pmf = grm_sum_score_pmf(-1.0, alpha, thresholds)  # sum score distribution, 0 to 132
+
+items = cohort.item_table()[["obs", "item", "score"]]
+block = item_stan_data(discrete_block, items)  # discrete_block from discrete_stan_data
+```
+
+`item_stan_data` attaches an item table to a pd_bb data block. Each row names the motor observation row, the item
+number and its score. Items left blank are absent, and every motor row needs at least one scored item.
+`grm_item_information` gives the Fisher information of each item about the trait. `grm_sum_score_pmf` gives the
+sum score distribution by the recursion of Lord and Wingersky (1984).
+
+`pd_grm_prior_design` is the simulation-based calibration design for pd_grm. A smoke run with
+`require_gates=False` checks the machinery on a few replicates. It is not a calibration result.
+
+The graded response model is due to Samejima (1969). Item response analyses of the MDS-UPDRS motor items were
+reported by Gottipati and colleagues (2017), among others. Read the assumptions and limits on the model card with
+`model_card("pd_grm")`.

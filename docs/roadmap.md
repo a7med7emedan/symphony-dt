@@ -226,3 +226,11 @@ domains, the instruments that read them, the direction of each reading and the f
 is fingerprinted and registered beside pd_v2 as an EXPERIMENTAL model. The shipped pd_v2 design rebuilds the
 frozen program's data block, parameters and priors, and Stan gives both the same log density. See
 [Models](guide/models.md).
+
+### Item-level graded response measurement (DONE, not yet released)
+
+pd_grm is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process and reads the 33
+MDS-UPDRS Part III items with a graded response model. Floors and ceilings carry mass, and partly completed forms
+still count. MoCA and SCOPA-AUT keep the pd_bb likelihood. The package simulates item scores, attaches item
+tables to a data block and provides an SBC design, with compile, fit and SBC smoke tests. See
+[Models](guide/models.md).

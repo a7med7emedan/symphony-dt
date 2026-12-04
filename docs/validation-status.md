@@ -6,7 +6,7 @@ Every public function and class carries one of three labels.
 - **TESTED**: correct on synthetic data and unit tests, not validated on a clinical cohort.
 - **EXPERIMENTAL**: works and is tested, but its design is not settled.
 
-Counts: 43 VALIDATED, 248 TESTED, 36 EXPERIMENTAL.
+Counts: 43 VALIDATED, 253 TESTED, 43 EXPERIMENTAL.
 
 | object | label |
 |---|---|
@@ -37,6 +37,7 @@ Counts: 43 VALIDATED, 248 TESTED, 36 EXPERIMENTAL.
 | `calibration.sbc.judge` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.ks_uniformity` | <span class="validation-TESTED">TESTED</span> |
 | `calibration.sbc.pd_bb_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `calibration.sbc.pd_grm_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `calibration.sbc.pd_jm_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `calibration.sbc.pd_kf_prior_design` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `calibration.sbc.pd_v2_prior_design` | <span class="validation-TESTED">TESTED</span> |
@@ -83,6 +84,17 @@ Counts: 43 VALIDATED, 248 TESTED, 36 EXPERIMENTAL.
 | `data.instruments.Instrument` | <span class="validation-TESTED">TESTED</span> |
 | `data.instruments.InstrumentRegistry` | <span class="validation-TESTED">TESTED</span> |
 | `data.instruments.default_registry` | <span class="validation-TESTED">TESTED</span> |
+| `data.items.ItemCohort` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.items.draw_grm_prior` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.items.draw_item_prior` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.items.grm_category_probabilities` | <span class="validation-TESTED">TESTED</span> |
+| `data.items.grm_expected_score` | <span class="validation-TESTED">TESTED</span> |
+| `data.items.grm_item_information` | <span class="validation-TESTED">TESTED</span> |
+| `data.items.grm_item_parameters` | <span class="validation-TESTED">TESTED</span> |
+| `data.items.grm_sum_score_pmf` | <span class="validation-TESTED">TESTED</span> |
+| `data.items.item_stan_data` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.items.simulate_item_cohort` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
+| `data.items.simulate_item_replicate` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `data.joint.JointCohort` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
 | `data.joint.cumulative_incidence` | <span class="validation-TESTED">TESTED</span> |
 | `data.joint.draw_joint_prior` | <span class="validation-EXPERIMENTAL">EXPERIMENTAL</span> |
