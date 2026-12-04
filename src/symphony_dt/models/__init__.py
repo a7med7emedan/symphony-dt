@@ -5,7 +5,8 @@ pd_v2 is registered at import. Its Stan files are checked against their sha256 w
 beside it with their own name and digest; the frozen files are never edited. pd_bb, an
 EXPERIMENTAL discrete observation model, and pd_jm, an EXPERIMENTAL joint model of scores,
 dropout and death, are registered the same way. So is pd_kf, an EXPERIMENTAL model whose process
-innovations are integrated out by an extended Kalman filter. `build_model` generates further
+innovations are integrated out by an extended Kalman filter, and pd_grm, an EXPERIMENTAL model that
+reads MDS-UPDRS Part III item by item with a graded response model. `build_model` generates further
 programs of the pd_v2 family from a design file and registers them the same way.
 """
 
@@ -217,6 +218,24 @@ def _register_pd_kf() -> None:
 
 
 _register_pd_kf()
+
+
+def _register_pd_grm() -> None:
+    from symphony_dt.models import pd_grm
+
+    register_model(
+        ModelSpec(
+            name="pd_grm",
+            programs={"model": pd_grm.HERE / "model.stan"},
+            digests={"model": pd_grm.MODEL_SHA256},
+            card=pd_grm.CARD,
+            description="pd_v2 dynamics with a graded response model for the MDS-UPDRS Part III items",
+            validation="EXPERIMENTAL",
+        )
+    )
+
+
+_register_pd_grm()
 
 
 @validation("TESTED")
