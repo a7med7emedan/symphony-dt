@@ -77,6 +77,10 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 - The roadmap page is now a development history that records what each release added.
 
+## [2.2.1] - 2026-12-04
+
+- Adds the scoring code of record of the SYMPHONY v2 paper in analysis/; the installed package is unchanged.
+
 ## [2.2.0] - 2026-11-25
 
 Calibration by subgroup, a rewritten README and documentation set, an audit of what the package still lacks, and
