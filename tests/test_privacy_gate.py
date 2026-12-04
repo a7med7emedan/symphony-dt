@@ -28,3 +28,21 @@ def test_privacy_gate_blocks_and_passes(tmp_path):
     codes = sorted(f.split()[0] for f in found)
     assert codes == ["P1", "P2", "P3", "P3", "P4", "P5"]
     assert privacy_gate.main([]) == 0
+
+
+def test_code_of_record_is_exempt_from_p3_and_p4_only(tmp_path):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import privacy_gate
+
+    record = tmp_path / "analysis" / "scoring_code_of_record" / "job"
+    record.mkdir(parents=True)
+    (record / "score.py").write_text("ROOT = '/mnt/std-pool/x'\ncols = ['patno']\n")
+    names = ["out.csv", "out.json", "draws.npz", "fit.pkl", "t.parquet"]
+    for name in names:
+        (record / name).write_text("x\n")
+    (tmp_path / "analysis" / "elsewhere.py").write_text("ROOT = '/mnt/std-pool/x'  # patno\n")
+    rel = [f"analysis/scoring_code_of_record/job/{n}" for n in ["score.py", *names]] + ["analysis/elsewhere.py"]
+    codes = sorted(f.split()[0] for f in privacy_gate.check(rel, tmp_path))
+    # The script passes. Each data file fails P6, and P1 where it applies. Outside the folder P3 and P4 hold.
+    assert codes.count("P6") == 5 and codes.count("P3") == 1 and codes.count("P4") == 1
+    assert codes.count("P1") == 4

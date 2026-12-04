@@ -9,6 +9,7 @@ Rules, applied to every tracked file (or to the staged files with --staged):
       document or implement the PPMI layout adapter and this gate, listed in ALLOW_IDENTIFIER.
   P4  no reference to the study's restricted data locations.
   P5  no notebook output that carries an identifier pattern.
+  P6  no data file (.csv, .json, .npz, .pkl, .parquet) under the code of record folder exempted below.
 Exit status 1 on any finding. Run before every commit and every push; CI runs it on every change.
 """
 
@@ -73,6 +74,10 @@ ALLOW_RESTRICTED = {
     ".dev/PROGRESS.md",
 }
 STALE_PREFIX = "STALE_"
+# Exempt from P3 and P4 only: hash-locked scoring code of record for the SYMPHONY v2 paper;
+# cluster paths and a column name only, no values. P6 keeps data files out of it.
+CODE_OF_RECORD_PREFIX = "analysis/scoring_code_of_record/"
+CODE_OF_RECORD_DATA = {".csv", ".json", ".npz", ".pkl", ".parquet"}
 
 
 def tracked(staged: bool) -> list[str]:
@@ -99,6 +104,9 @@ def check(paths: list[str], root: Path) -> list[str]:
         except OSError:
             continue
         in_stale = rel.startswith(STALE_PREFIX)
+        in_record = rel.startswith(CODE_OF_RECORD_PREFIX)
+        if in_record and suffix in CODE_OF_RECORD_DATA:
+            findings.append(f"P6 data file in the code of record folder: {rel}")
         if suffix == ".ipynb":
             try:
                 nb = json.loads(text)
@@ -108,12 +116,12 @@ def check(paths: list[str], root: Path) -> list[str]:
             outputs = json.dumps([c.get("outputs", []) for c in nb.get("cells", [])])
             if IDENTIFIER.search(outputs):
                 findings.append(f"P5 notebook output carries an identifier pattern: {rel}")
-        if IDENTIFIER.search(text) and rel not in ALLOW_IDENTIFIER and not in_stale:
+        if IDENTIFIER.search(text) and rel not in ALLOW_IDENTIFIER and not in_stale and not in_record:
             line = next(i for i, ln in enumerate(text.splitlines(), 1) if IDENTIFIER.search(ln))
             findings.append(f"P3 identifier pattern in {rel}:{line}")
         if IDENTIFIER.search(text) and in_stale and suffix in DATA_SUFFIXES | {".json", ".txt", ".log"}:
             findings.append(f"P3 identifier pattern in a data-like file {rel}")
-        if RESTRICTED.search(text) and rel not in ALLOW_RESTRICTED:
+        if RESTRICTED.search(text) and rel not in ALLOW_RESTRICTED and not in_record:
             line = next(i for i, ln in enumerate(text.splitlines(), 1) if RESTRICTED.search(ln))
             findings.append(f"P4 reference to a restricted data location in {rel}:{line}")
     return findings
