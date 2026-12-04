@@ -65,16 +65,16 @@ path = "src/symphony_dt/_version.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/symphony_dt"]
-exclude = ["**/*.hpp", "**/*.o"]
+exclude = ["**/*.hpp", "**/*.o", "/analysis"]
 
 [tool.hatch.build.targets.sdist]
 include = ["/src/symphony_dt", "/tests", "/LICENSE", "/README.md", "/CHANGELOG.md", "/CITATION.cff", "/pyproject.toml"]
-exclude = ["**/*.hpp", "**/*.o", "tests/**/__pycache__"]
+exclude = ["**/*.hpp", "**/*.o", "tests/**/__pycache__", "/analysis"]
 
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-extend-exclude = ["STALE_*", "docs/tutorials"]
+extend-exclude = ["STALE_*", "docs/tutorials", "analysis"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "C4", "PT", "NPY", "PD"]
@@ -93,6 +93,7 @@ python_version = "3.11"
 strict = true
 warn_unused_ignores = true
 files = ["src/symphony_dt"]
+exclude = ["^analysis/"]
 plugins = ["pydantic.mypy"]
 
 [[tool.mypy.overrides]]
@@ -101,7 +102,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers"
+addopts = "-ra --strict-markers --ignore=analysis"
 markers = [
   "slow: compiles Stan and fits a model; run with --run-slow",
   "golden: compares the package with the code of record",
@@ -111,7 +112,7 @@ filterwarnings = ["error::symphony_dt.errors.SymphonyWarning", "ignore::SyntaxWa
 [tool.coverage.run]
 source = ["symphony_dt"]
 branch = true
-omit = ["*/symphony_dt/fit.py", "*/symphony_dt/__main__.py"]
+omit = ["*/symphony_dt/fit.py", "*/symphony_dt/__main__.py", "analysis/*"]
 
 [tool.coverage.report]
 show_missing = true
