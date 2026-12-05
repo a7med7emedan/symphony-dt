@@ -4,6 +4,11 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-05
+
+New model forms, deeper model checking, transport to external cohorts and governance aids. Four EXPERIMENTAL models
+join pd_v2, which is unchanged, and a builder generates further models from a design file.
+
 ### Added
 
 - `decision_curve`, `net_benefit` and `plot_decision_curve`: net benefit of the event forecasts across
