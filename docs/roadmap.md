@@ -101,68 +101,68 @@ It does so within each level of a grouping such as sex, age band, cohort, genoty
 participant-cluster bootstrap interval. The twin also gets a PIT uniformity test with a multiplicity adjustment.
 Cells with fewer than ten participants are suppressed. See [Evaluate](guide/evaluate.md).
 
-## Next release
+## Release 2.3: checking, transport and new model forms
 
-### Decision curve analysis (DONE, not yet released)
+### Decision curve analysis (DONE in 2.3)
 
 `decision_curve` reports net benefit of the event forecasts across threshold probabilities. It scores the twin, LOCF
 and the mixed model beside flagging all targets or none. Each estimate carries a participant-cluster bootstrap interval.
 See [Evaluate](guide/evaluate.md).
 
-### Leave-future-out predictive density (DONE, not yet released)
+### Leave-future-out predictive density (DONE in 2.3)
 
 `leave_future_out` scores exact leave-future-out log predictive density over several anchors. It uses the model's
 own truncated or censored density and scores each target and each participant's future block. Totals by anchor and
 endpoint carry a participant-cluster standard error. See [Evaluate](guide/evaluate.md).
 
-### PSIS-LOO and stacking (DONE, not yet released)
+### PSIS-LOO and stacking (DONE in 2.3)
 
 `psis_loo` estimates leave-one-out predictive density by Pareto smoothed importance sampling, per observation or
 per participant, with a Pareto k for each unit. `stacking_weights`, `pseudo_bma_weights` and `loo_compare` weigh and
 rank model arms from PSIS-LOO or leave-future-out scores. The results match ArviZ on its reference example. See
 [Evaluate](guide/evaluate.md).
 
-### Prior sensitivity by power scaling (DONE, not yet released)
+### Prior sensitivity by power scaling (DONE in 2.3)
 
 `powerscale_sensitivity` diagnoses prior and likelihood sensitivity of each variable by power scaling, with Pareto k
 checks on the weights. `pd_v2_log_prior` computes the declared pd_v2 priors of the global parameters in Python, and
 `pd_v2_powerscale_sensitivity` joins it to the fit's likelihood. The results match ArviZ on its reference example. See
 [Evaluate](guide/evaluate.md).
 
-### Identifiability report (DONE, not yet released)
+### Identifiability report (DONE in 2.3)
 
 `identifiability_report` reports prior to posterior contraction for every global parameter. On simulated data it
 adds posterior z-scores and plots one against the other, flagging weakly identified parameters. See
 [Calibration checks](guide/calibration.md).
 
-### ArviZ InferenceData export (DONE, not yet released)
+### ArviZ InferenceData export (DONE in 2.3)
 
 `fit_to_inference_data` writes a fit with posterior, sample statistics, observed data, replicated data and log
 likelihood groups. `forecast_to_inference_data` writes a forecast as replicated data over its targets. Both work
 with ArviZ 0.x and 1.x. See [Input and output](guide/io.md).
 
-### Covariate-shift diagnostics (DONE, not yet released)
+### Covariate-shift diagnostics (DONE in 2.3)
 
 `covariate_shift` compares an external cohort with the development cohort in aggregates only. It reports standardised
 mean differences of covariates, baseline scores and follow-up features. It also gives the envelope codes of each
 cohort and the external share inside the central development range. A cross-fitted domain classifier gives an AUC with a bootstrap
 interval. See [Data](guide/data.md).
 
-### PROBAST+AI appraisal helper (DONE, not yet released)
+### PROBAST+AI appraisal helper (DONE in 2.3)
 
 `probast_appraisal` turns answers to paraphrased PROBAST+AI signalling prompts into domain and overall judgements,
 for the development or the evaluation part. An assessor can override any judgement, and the reason is kept beside
 the rule's own call. Applicability concerns are rated and combined the same way. See
 [Governance and reports](guide/governance.md).
 
-### Cost-aware visit planning (DONE, not yet released)
+### Cost-aware visit planning (DONE in 2.3)
 
 `plan_visits` ranks candidate visits for a living twin by the expected reduction in forecast variance per unit cost.
 It weighs several endpoints, each by its reduction as a share of its prior variance. The cost adds a visit cost to
 the burden of each assessed endpoint. The ranking describes forecast uncertainty under the model, not when a patient
 should be seen. See [The living twin](guide/twin.md).
 
-### Model credibility plan (DONE, not yet released)
+### Model credibility plan (DONE in 2.3)
 
 `credibility_plan` writes a plan in the style of ASME V&V 40. Its inputs are a question of interest, a context of
 use, model influence and decision consequence. Model risk comes from a small illustrative matrix and sets a goal for each
@@ -170,48 +170,48 @@ credibility factor under verification, validation and applicability. Evidence is
 record it, each item citing its manifest, and the rest is left to be supplied. See
 [Governance and reports](guide/governance.md).
 
-### Estimated population and external methods in the benchmark (DONE, not yet released)
+### Estimated population and external methods in the benchmark (DONE in 2.3)
 
 `run_benchmark(population="estimated")` fits pd_v2 on each scenario's fit data and runs the twin on the fitted
 draws, and a column records which population was used. `benchmark_targets` gives any method the same history and
 targets as the twin. `score_predictions` scores its forecast draws with the same specification and baselines. See
 [Benchmark](benchmark.md).
 
-### Quantile recalibration for an external cohort (DONE, not yet released)
+### Quantile recalibration for an external cohort (DONE in 2.3)
 
 `recalibrate_quantiles` learns a quantile recalibration map per endpoint from the PIT values of a calibration subset
 of participants. It scores interval coverage and CRPS before and after on a separate evaluation subset, with
 participant-cluster bootstrap intervals. Recalibrated draws stay inside the scale bounds. See
 
-### Sensitivity to data missing not at random (DONE, not yet released)
+### Sensitivity to data missing not at random (DONE in 2.3)
 
 `delta_adjustment` shifts the imputed outcomes of participants who dropped out by a grid of deltas towards worse
 health. It reports the cohort mean and the share meeting the event rule per endpoint, assessment time and delta.
 `tipping_point` finds the smallest delta at which a summary reaches a chosen reference. See
 [Evaluate](guide/evaluate.md).
 
-### Prognostic scores for trial adjustment (DONE, not yet released)
+### Prognostic scores for trial adjustment (DONE in 2.3)
 
 `prognostic_scores` gives each participant a prediction of an endpoint at a fixed horizon from baseline data only.
 `simulate_prognostic_trial` adds a known effect in a simulated randomised trial from pd_v2. It compares the
 unadjusted estimate with ANCOVA on the score, as in prognostic covariate adjustment. The table reports observed and
 expected variance ratios. See [Evaluate](guide/evaluate.md).
 
-### Discrete observation model with a practice-effect term (DONE, not yet released)
+### Discrete observation model with a practice-effect term (DONE in 2.3)
 
 pd_bb is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process and gives each sum
 score a beta-binomial likelihood, so floors and ceilings carry mass. MoCA has a transient practice term that fades
 with the time since the previous test. The package simulates from it, converts pd_v2 data blocks and provides an
 SBC design, with compile, fit and SBC smoke tests. See [Models](guide/models.md).
 
-### Joint model of scores, dropout and death (DONE, not yet released)
+### Joint model of scores, dropout and death (DONE in 2.3)
 
 pd_jm is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process and observation model.
 Competing hazards of dropout and death depend on the latent state, so loss to follow-up enters the likelihood. The
 package simulates informative exits exactly, converts pd_v2 data blocks and provides an SBC design, with compile,
 fit and SBC smoke tests. See [Models](guide/models.md).
 
-### Marginalised innovations by an extended Kalman filter (DONE, not yet released)
+### Marginalised innovations by an extended Kalman filter (DONE in 2.3)
 
 pd_kf is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process, priors and data
 block, and integrates the process innovations out per participant with an extended Kalman filter. The sampler no
@@ -219,7 +219,7 @@ longer carries three parameters per grid step. The Python filter is checked agai
 likelihood and a Monte Carlo marginal. `marginal_comparison` fits pd_v2 and pd_kf to one synthetic cohort and
 reports speed and coverage. An SBC design comes with it. See [Models](guide/models.md).
 
-### Declarative model builder (DONE, not yet released)
+### Declarative model builder (DONE in 2.3)
 
 `build_model` generates a Stan program of the pd_v2 family from a YAML design. The design names the latent
 domains, the instruments that read them, the direction of each reading and the free coupling entries. The program
@@ -227,7 +227,7 @@ is fingerprinted and registered beside pd_v2 as an EXPERIMENTAL model. The shipp
 frozen program's data block, parameters and priors, and Stan gives both the same log density. See
 [Models](guide/models.md).
 
-### Item-level graded response measurement (DONE, not yet released)
+### Item-level graded response measurement (DONE in 2.3)
 
 pd_grm is registered beside pd_v2 as an EXPERIMENTAL model. It keeps the pd_v2 latent process and reads the 33
 MDS-UPDRS Part III items with a graded response model. Floors and ceilings carry mass, and partly completed forms
