@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import pandas as pd
 
@@ -89,36 +89,26 @@ def read_table(path: str | Path, format: str | None = None, **kwargs: Any) -> pd
     p = Path(path)
     fmt = _format(p, format)
     if fmt == "csv":
-        frame: pd.DataFrame = pd.read_csv(p, **kwargs)
-        return frame
+        return cast(pd.DataFrame, pd.read_csv(p, **kwargs))
     if fmt == "tsv":
-        frame = pd.read_csv(p, sep="\t", **kwargs)
-        return frame
+        return cast(pd.DataFrame, pd.read_csv(p, sep="\t", **kwargs))
     if fmt == "parquet":
-        frame = pd.read_parquet(p, **kwargs)
-        return frame
+        return pd.read_parquet(p, **kwargs)
     if fmt == "excel":
-        frame = pd.read_excel(p, **kwargs)
-        return frame
+        return cast(pd.DataFrame, pd.read_excel(p, **kwargs))
     if fmt == "arrow":
-        frame = pd.read_feather(p, **kwargs)
-        return frame
+        return pd.read_feather(p, **kwargs)
     if fmt == "stata":
-        frame = pd.read_stata(p, **kwargs)
-        return frame
+        return cast(pd.DataFrame, pd.read_stata(p, **kwargs))
     if fmt == "sas":
         kwargs.setdefault("encoding", "infer")
-        frame = pd.read_sas(p, **kwargs)
-        return frame
+        return cast(pd.DataFrame, pd.read_sas(p, **kwargs))
     if fmt == "spss":
-        frame = pd.read_spss(p, **kwargs)
-        return frame
+        return pd.read_spss(p, **kwargs)
     if fmt == "jsonl":
-        frame = pd.read_json(p, lines=True, **kwargs)
-        return frame
+        return cast(pd.DataFrame, pd.read_json(p, lines=True, **kwargs))
     if fmt == "json":
-        frame = pd.read_json(p, orient=kwargs.pop("orient", "records"), **kwargs)
-        return frame
+        return cast(pd.DataFrame, pd.read_json(p, orient=kwargs.pop("orient", "records"), **kwargs))
     raise ValueError(f"unknown format {fmt!r}")
 
 

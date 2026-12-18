@@ -4,6 +4,11 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- `mypy --strict` passes again with the current mypy and pandas-stubs. Report lines in the scoring module, the table
+  readers and `dt_years_from_days` are typed explicitly; their outputs are unchanged.
+
 ## [2.3.0] - 2026-12-05
 
 New model forms, deeper model checking, transport to external cohorts and governance aids. Four EXPERIMENTAL models
