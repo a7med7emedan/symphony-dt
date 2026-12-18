@@ -4,6 +4,10 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Python 3.14 support: the CI test matrix runs the fast suite on 3.14 on Linux and macOS, and the package declares it.
+
 ### Fixed
 
 - `mypy --strict` passes again with the current mypy and pandas-stubs. Report lines in the scoring module, the table

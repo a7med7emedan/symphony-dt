@@ -47,7 +47,7 @@ the cohort. The [state-space page](https://a7med7emedan.github.io/symphony-dt/co
 
 ## Install
 
-symphony-dt needs Python 3.11 to 3.13, a C++ toolchain and CmdStan 2.39.0.
+symphony-dt needs Python 3.11 to 3.14, a C++ toolchain and CmdStan 2.39.0.
 
 ```bash
 pip install "symphony-dt[io]"

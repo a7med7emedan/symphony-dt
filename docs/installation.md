@@ -1,6 +1,6 @@
 # Installation
 
-symphony-dt needs Python 3.11 to 3.13 and CmdStan, the command-line interface to Stan.
+symphony-dt needs Python 3.11 to 3.14 and CmdStan, the command-line interface to Stan.
 
 ## The package
 
