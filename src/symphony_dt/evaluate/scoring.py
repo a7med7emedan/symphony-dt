@@ -44,6 +44,11 @@ _Z = {
 }
 
 
+def _row(*values: Any) -> tuple[Any, ...]:
+    """Collect the values of one printed report line, so a line can mix scalars and unpacked intervals."""
+    return values
+
+
 def _node_times(d: Mapping[str, Any], i: int) -> NDArray[np.float64]:
     s, k = d["step_start"][i], d["K"][i]
     return np.concatenate([[0.0], np.cumsum(np.asarray(d["h"][s : s + k], float))])
@@ -324,7 +329,7 @@ def score_fold(
                     "%-9s %-4s n=%5d/%5d  cov95 twin %.3f locf %.3f lmm %.3f | cov50 twin %.3f locf %.3f "
                     "lmm %.3f | CRPS twin %.3f locf %.3f lmm %.3f | dCRPS-locf %+.3f [%+.3f,%+.3f] "
                     "dCRPS-lmm %+.3f [%+.3f,%+.3f]"
-                    % (
+                    % _row(
                         name,
                         w,
                         len(com),
@@ -354,7 +359,7 @@ def score_fold(
                 }
                 lines.append(
                     "%-9s %s=%-10s n=%5d cov95 twin %.3f [%.3f,%.3f] cov50 twin %.3f"
-                    % (
+                    % _row(
                         name,
                         col,
                         val,
@@ -500,7 +505,7 @@ def pool_folds(
             lines.append(
                 "%-9s %-4s n=%5d/%5d cov95 twin %.3f locf %.3f lmm %.3f | cov50 twin %.3f | CRPS twin %.3f "
                 "locf %.3f lmm %.3f | dCRPS-locf %+.3f [%+.3f,%+.3f] dCRPS-lmm %+.3f [%+.3f,%+.3f]"
-                % (
+                % _row(
                     name,
                     w,
                     len(com),
@@ -552,7 +557,7 @@ def pool_folds(
             lines.append(
                 "EVENT %-9s %s n=%d prev %.3f | Brier twin %.4f locf %.4f lmm %.4f | BSS vs locf %+.3f "
                 "[%+.3f,%+.3f] vs lmm %+.3f [%+.3f,%+.3f] | AUC twin %.3f locf %.3f lmm %.3f"
-                % (
+                % _row(
                     names[k],
                     w,
                     len(sub),
@@ -594,7 +599,7 @@ def pool_folds(
                 st = out["strata"][key]
                 lines.append(
                     "STRATUM %-9s %-12s %-30s n=%5d cov95 twin %.3f [%.3f,%.3f] lmm %.3f"
-                    % (name, col, str(val)[:30], len(s), *st["twin_c95"], st["lmm_c95"][0])
+                    % _row(name, col, str(val)[:30], len(s), *st["twin_c95"], st["lmm_c95"][0])
                 )
 
     u = df[df["k"] == 1]
@@ -611,7 +616,7 @@ def pool_folds(
         o = out["post_hoc_o20"][coh]
         lines.append(
             "POST_HOC O-20 UPDRS-III %-20s n=%5d y0=%4d y0 outside95=%4d cov95 %.3f excl y0 %.3f"
-            % (
+            % _row(
                 coh[:20],
                 o["n"],
                 o["n_y0"],

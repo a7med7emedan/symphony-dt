@@ -92,7 +92,8 @@ def dt_years_from_days(dt_days: NDArray[Any] | Sequence[float]) -> NDArray[np.fl
 
     Validation: VALIDATED.
     """
-    return np.asarray(dt_days, float) / C.DAYS_PER_YEAR
+    years: NDArray[np.float64] = np.asarray(dt_days, dtype=np.float64) / np.float64(C.DAYS_PER_YEAR)
+    return years
 
 
 @validation("TESTED")
