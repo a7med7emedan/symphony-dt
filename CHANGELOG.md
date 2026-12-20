@@ -4,6 +4,10 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+## [2.3.2] - 2026-12-20
+
+A fix for cmdstanpy 2.0, which broke every new fit. No model, forecast or score changes; pd_v2 is unchanged.
+
 ### Fixed
 
 - `fit` and `FitResult.to_inference_data` work with cmdstanpy 2.0, released on 2026-12-15, as well as cmdstanpy 1.x.
