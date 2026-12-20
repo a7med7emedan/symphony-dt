@@ -1,8 +1,20 @@
 name: Slow suite
 
+# Daily, so a dependency release that breaks fitting shows within a day. Also on pull requests that touch fitting,
+# the models or the dependencies, and on release pull requests (they change _version.py), so a release is checked
+# before it is tagged.
 on:
   schedule:
-    - cron: "17 3 * * 1"
+    - cron: "17 3 * * *"
+  pull_request:
+    paths:
+      - "src/symphony_dt/_version.py"
+      - "src/symphony_dt/fit.py"
+      - "src/symphony_dt/forecast.py"
+      - "src/symphony_dt/calibration/**"
+      - "src/symphony_dt/models/**"
+      - "pyproject.toml"
+      - ".github/workflows/slow.yml"
   release:
     types: [published]
   workflow_dispatch:
@@ -11,6 +23,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: slow-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   NO_MKDOCS_2_WARNING: "1"
@@ -40,7 +56,7 @@ jobs:
       - name: Model-sha gate
         run: python tools/model_sha_gate.py
       - name: Slow suite
-        run: pytest --run-slow tests/test_slow.py -v
+        run: pytest --run-slow -m slow -v
       - name: Execute the tutorials
         run: |
           python -m ipykernel install --user --name symphony-dt
