@@ -131,3 +131,44 @@ def test_chains_by_id_finds_one_chain_files(tmp_path):
     (tmp_path / "STALE_1_model-3.csv").write_text("#   id = 3\nlp__\n1\n")
     (tmp_path / "notes.csv").write_text("a\n1\n")
     assert sorted(_chains_by_id(tmp_path)) == [1, 2]
+
+
+def test_sampler_csv_files_reads_cmdstanpy_1_and_2_runs():
+    from types import SimpleNamespace
+
+    from symphony_dt.fit import _sampler_csv_files
+
+    files = ["/out/model-20261220_1.csv", "/out/model-20261220_2.csv"]
+    # cmdstanpy 1.x: the files sit on run.runset.
+    assert _sampler_csv_files(SimpleNamespace(runset=SimpleNamespace(csv_files=files))) == files
+
+    # cmdstanpy 2.0: no runset; unknown attributes raise AttributeError, as model variable lookups do.
+    class Run2:
+        csv_files = files
+
+        def __getattr__(self, name):
+            raise AttributeError(f"Unknown variable name: {name}")
+
+    assert _sampler_csv_files(Run2()) == files
+
+
+def test_chain_config_finds_the_run_config(tmp_path):
+    from symphony_dt.fit import _chain_config
+
+    # Four chains run in one process share the config CmdStan named after chain 1.
+    for cid in (1, 2):
+        (tmp_path / f"model-20261220_{cid}.csv").write_text("lp__\n1\n")
+    shared = tmp_path / "model-20261220_1_config.json"
+    shared.write_text("{}")
+    assert _chain_config(tmp_path / "model-20261220_1.csv", 1) == shared
+    assert _chain_config(tmp_path / "model-20261220_2.csv", 2) == shared
+
+    # A one-chain run: fit added the chain id to the CSV, while the config keeps the original name.
+    (tmp_path / "model-20261221_3.csv").write_text("lp__\n1\n")
+    single = tmp_path / "model-20261221_config.json"
+    single.write_text("{}")
+    assert _chain_config(tmp_path / "model-20261221_3.csv", 3) == single
+
+    (tmp_path / "model-20261222_4.csv").write_text("lp__\n1\n")
+    with pytest.raises(FileNotFoundError, match="no CmdStan config"):
+        _chain_config(tmp_path / "model-20261222_4.csv", 4)

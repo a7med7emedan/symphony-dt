@@ -99,9 +99,8 @@ class FitResult:
         Validation: TESTED.
         """
         import arviz as az
-        import cmdstanpy
 
-        fit = cmdstanpy.from_csv(self.csv_files)
+        fit = _load_sampler_fit(self.csv_files)
         idata = az.from_cmdstanpy(posterior=fit)
         if globals_only:
             post = idata["posterior"]
@@ -121,6 +120,53 @@ class FitResult:
         path = self.output_dir / "fit_manifest.json"
         path.write_text(json.dumps(self.manifest, indent=2, default=str) + "\n")
         return path
+
+
+def _sampler_csv_files(run: Any) -> list[str]:
+    """Return the chain CSV files of a cmdstanpy sampler run, for cmdstanpy 1.x and 2.x.
+
+    cmdstanpy 1.x keeps them on `run.runset.csv_files`; cmdstanpy 2.0 removed `runset` and keeps them on
+    `run.csv_files`.
+    """
+    runset = getattr(run, "runset", None)
+    files = runset.csv_files if runset is not None else run.csv_files
+    return [str(f) for f in files]
+
+
+def _chain_config(csv_file: Path, cid: int) -> Path:
+    """Find the CmdStan config JSON that describes one chain CSV.
+
+    CmdStan writes one config per run, named after the run's first chain, so a chain can share it. A one-chain run
+    names it after the file before `fit` added the chain id.
+    """
+    own = csv_file.with_name(f"{csv_file.stem}_config.json")
+    if own.is_file():
+        return own
+    suffix = f"_{cid}"
+    run_stem = csv_file.stem[: -len(suffix)] if csv_file.stem.endswith(suffix) else csv_file.stem
+    shared = sorted(csv_file.parent.glob(f"{run_stem}_*_config.json"))
+    single = csv_file.with_name(f"{run_stem}_config.json")
+    if shared:
+        return shared[0]
+    if single.is_file():
+        return single
+    raise FileNotFoundError(f"no CmdStan config JSON found for {csv_file.name}")
+
+
+def _load_sampler_fit(csv_files: Sequence[str]) -> Any:
+    """Load chain CSV files as a cmdstanpy sampler fit, for cmdstanpy 1.x and 2.x.
+
+    cmdstanpy 1.x reads the CSV files alone. cmdstanpy 2.0 also needs the config JSON that CmdStan wrote for each
+    chain, and chains reused across runs can come from different runs.
+    """
+    import cmdstanpy
+
+    if not hasattr(cmdstanpy, "from_output_files"):  # cmdstanpy 1.x
+        return cmdstanpy.from_csv(list(csv_files))
+    paths = [Path(f) for f in csv_files]
+    ids = [chain_id(p) for p in paths]
+    configs = [str(_chain_config(p, cid)) for p, cid in zip(paths, ids, strict=True)]
+    return cmdstanpy.CmdStanMCMC.from_files(csv_files=[str(p) for p in paths], config_files=configs, chain_ids=ids)
 
 
 def _chains_by_id(folder: Path) -> dict[int, Path]:
@@ -232,7 +278,7 @@ def fit(
             show_console=False,
         )
         # cmdstanpy names a one-chain file without its chain id; add it so every chain file carries one.
-        for cid, name in zip(missing, run.runset.csv_files, strict=True):
+        for cid, name in zip(missing, _sampler_csv_files(run), strict=True):
             path = Path(name)
             if not path.stem.endswith(f"_{cid}"):
                 path = path.rename(path.with_name(f"{path.stem}_{cid}{path.suffix}"))
