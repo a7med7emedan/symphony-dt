@@ -4,6 +4,11 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+## [2.3.1] - 2026-12-20
+
+Python 3.14 support, and a typing fix so the strict type check passes with current tools. No change to any model,
+forecast or score; pd_v2 is unchanged.
+
 ### Added
 
 - Python 3.14 support: the CI test matrix runs the fast suite on 3.14 on Linux and macOS, and the package declares it.
