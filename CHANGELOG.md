@@ -4,6 +4,12 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- The slow suite runs every slow test, not only `tests/test_slow.py`, so the pd_bb, pd_grm, pd_jm and pd_kf fits are
+  checked in CI. It runs daily, and on pull requests that touch fitting, the models, the dependencies or the version,
+  so a release is checked before it is tagged.
+
 ## [2.3.2] - 2026-12-20
 
 A fix for cmdstanpy 2.0, which broke every new fit. No model, forecast or score changes; pd_v2 is unchanged.
