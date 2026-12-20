@@ -4,6 +4,16 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- `read_table` reads SAS XPORT (`.xpt`) files with pandas 2. It asked pandas to infer their encoding, which pandas 2
+  rejects for XPORT; it now uses ISO-8859-1, as pandas 3 does for "infer".
+- The declared minimum of typer is 0.13. The command line needs it; typer 0.12 cannot read its optional options.
+
+### Changed
+
+- CI runs the fast suite with every direct dependency at its declared minimum, on Python 3.11.
+
 ## [2.3.2] - 2026-12-20
 
 A fix for cmdstanpy 2.0, which broke every new fit. No model, forecast or score changes; pd_v2 is unchanged.
