@@ -4,6 +4,12 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- `fit` and `FitResult.to_inference_data` work with cmdstanpy 2.0, released on 2026-12-15, as well as cmdstanpy 1.x.
+  cmdstanpy 2.0 removed the `runset` attribute that `fit` read after sampling, so every new fit failed. Loading a fit
+  now also finds the CmdStan config JSON of each chain, which cmdstanpy 2.0 requires.
+
 ## [2.3.1] - 2026-12-20
 
 Python 3.14 support, and a typing fix so the strict type check passes with current tools. No change to any model,
