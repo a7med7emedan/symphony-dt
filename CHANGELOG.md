@@ -4,8 +4,15 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 ## [Unreleased]
 
+### Fixed
+
+- `read_table` reads SAS XPORT (`.xpt`) files with pandas 2. It asked pandas to infer their encoding, which pandas 2
+  rejects for XPORT; it now uses ISO-8859-1, as pandas 3 does for "infer".
+- The declared minimum of typer is 0.13. The command line needs it; typer 0.12 cannot read its optional options.
+
 ### Changed
 
+- CI runs the fast suite with every direct dependency at its declared minimum, on Python 3.11.
 - The slow suite runs every slow test, not only `tests/test_slow.py`, so the pd_bb, pd_grm, pd_jm and pd_kf fits are
   checked in CI. It runs daily, and on pull requests that touch fitting, the models, the dependencies or the version,
   so a release is checked before it is tagged.

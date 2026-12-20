@@ -101,7 +101,8 @@ def read_table(path: str | Path, format: str | None = None, **kwargs: Any) -> pd
     if fmt == "stata":
         return cast(pd.DataFrame, pd.read_stata(p, **kwargs))
     if fmt == "sas":
-        kwargs.setdefault("encoding", "infer")
+        # XPORT files record no encoding: pandas 3 reads "infer" as ISO-8859-1 there, and pandas 2 rejects it.
+        kwargs.setdefault("encoding", "ISO-8859-1" if p.suffix.lower() == ".xpt" else "infer")
         return cast(pd.DataFrame, pd.read_sas(p, **kwargs))
     if fmt == "spss":
         return pd.read_spss(p, **kwargs)
