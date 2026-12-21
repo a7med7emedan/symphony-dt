@@ -182,6 +182,7 @@ targets as the twin. `score_predictions` scores its forecast draws with the same
 `recalibrate_quantiles` learns a quantile recalibration map per endpoint from the PIT values of a calibration subset
 of participants. It scores interval coverage and CRPS before and after on a separate evaluation subset, with
 participant-cluster bootstrap intervals. Recalibrated draws stay inside the scale bounds. See
+[Evaluate](guide/evaluate.md).
 
 ### Sensitivity to data missing not at random (DONE in 2.3)
 
