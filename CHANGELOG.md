@@ -8,7 +8,9 @@ All notable changes are recorded here. The project follows semantic versioning.
 
 - `read_table` reads SAS XPORT (`.xpt`) files with pandas 2. It asked pandas to infer their encoding, which pandas 2
   rejects for XPORT; it now uses ISO-8859-1, as pandas 3 does for "infer".
-- The declared minimum of typer is 0.13. The command line needs it; typer 0.12 cannot read its optional options.
+- The declared minimum of typer is 0.16. Older typer cannot read the command line's optional options, or fails
+  on `--help` with click 8.2 and later.
+- The development history page links the quantile recalibration entry to its guide.
 
 ### Changed
 

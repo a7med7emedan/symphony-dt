@@ -158,6 +158,17 @@ def test_cli_commands(tmp_path):
     assert (tmp_path / "scores" / "scores.json").exists() and (tmp_path / "scores" / "frozen_spec.json").exists()
 
 
+def test_cli_help_for_every_command():
+    import typer
+
+    group = typer.main.get_command(app)
+    runner = CliRunner()
+    assert runner.invoke(app, ["--help"]).exit_code == 0
+    for name in group.commands:  # type: ignore[attr-defined]
+        res = runner.invoke(app, [name, "--help"])
+        assert res.exit_code == 0 and "Usage" in res.output, (name, res.output)
+
+
 def test_cli_check_runs():
     res = CliRunner().invoke(app, ["check"])
     assert "pd_v2 model sha256" in res.output

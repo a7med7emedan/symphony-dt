@@ -38,7 +38,7 @@ dependencies = [
   "arviz>=0.18",
   "xarray>=2023.10",
   "matplotlib>=3.8",
-  "typer>=0.13",
+  "typer>=0.16",
   "rich>=13.0",
 ]
 
